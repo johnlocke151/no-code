@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* IB Sachsen-Anhalt Color Scheme */
+    --background: 0 0% 100%;
+    --foreground: 221 44% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 221 44% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 44% 11%;
+    --primary: 210 100% 35%; /* IB Blue #1f4e79 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 50% 85%;
+    --secondary-foreground: 221 44% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 197 71% 60%; /* Light Blue accent #4a9eff */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 31% 91%;
+    --input: 214 31% 91%;
+    --ring: 210 100% 35%;
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* IB Sachsen-Anhalt Header */
+  .ib-header {
+    @apply bg-gradient-to-r from-[#1f4e79] to-[#2d5a87] text-white shadow-lg;
+  }
+
+  .ib-nav-item {
+    @apply flex items-center space-x-3 px-4 py-3 text-white hover:bg-white/10 transition-colors;
+  }
+
+  .ib-welcome-banner {
+    @apply bg-gradient-to-r from-[#4a9eff] to-[#6bb3ff] text-white p-8 rounded-lg;
+  }
+
+  /* Form Components */
+  .form-section {
+    @apply rounded-lg border bg-card p-6 shadow-sm;
+  }
+  
+  .form-field {
+    @apply mb-4;
+  }
+  
+  .form-label {
+    @apply mb-2 block text-sm font-medium text-foreground;
+  }
+  
+  .form-input {
+    @apply w-full rounded border border-input bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30;
+  }
+  
+  .form-select {
+    @apply w-full rounded border border-input bg-background px-3 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30;
+  }
+  
+  .form-checkbox {
+    @apply h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary focus:ring-offset-0;
+  }
+  
+  .form-radio {
+    @apply h-4 w-4 border-gray-300 text-primary focus:ring-primary focus:ring-offset-0;
+  }
+  
+  .form-error {
+    @apply mt-1 text-sm text-destructive;
+  }
+  
+  /* IB Button Styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded border border-primary bg-background px-6 py-3 text-sm font-medium text-primary transition-all hover:bg-primary/5 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded border-2 border-primary bg-transparent px-6 py-3 text-sm font-medium text-primary transition-all hover:bg-primary hover:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    @apply h-2 w-full overflow-hidden rounded-full bg-secondary;
+  }
+  
+  .progress-bar-fill {
+    @apply h-full bg-primary transition-all duration-300 ease-in-out;
+  }
+
+  /* IB Sidebar Filter */
+  .ib-filter-sidebar {
+    @apply bg-gradient-to-b from-[#1f4e79] to-[#2d5a87] text-white p-6 rounded-lg;
+  }
+
+  .ib-filter-field {
+    @apply mb-4;
+  }
+
+  .ib-filter-label {
+    @apply block text-sm font-medium text-white mb-2;
+  }
+
+  .ib-filter-select {
+    @apply w-full rounded border border-white/20 bg-white px-3 py-2 text-sm text-gray-900 focus:border-white focus:outline-none focus:ring-1 focus:ring-white/50;
+  }
+
+  .ib-filter-button {
+    @apply w-full rounded border-2 border-white bg-transparent px-4 py-3 text-sm font-medium text-white transition-all hover:bg-white hover:text-[#1f4e79] focus:outline-none focus:ring-2 focus:ring-white/50;
+  }
+}
