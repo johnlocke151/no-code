@@ -14,11 +14,14 @@ type AuthAction =
   | { type: 'UPDATE_PROFILE'; payload: Partial<User> }
   | { type: 'ADD_MESSAGE'; payload: Message }
   | { type: 'MARK_MESSAGE_READ'; payload: string }
+  | { type: 'SET_ANONYMOUS'; payload: boolean }
+  | { type: 'CONVERT_ANONYMOUS_TO_USER'; payload: User }
 
 // Initial state
 const initialState: AuthState & { messages: Message[] } = {
   user: null,
   isAuthenticated: false,
+  isAnonymous: true, // Standardmäßig anonym
   isLoading: false,
   error: null,
   messages: [],
@@ -38,6 +41,7 @@ function authReducer(state: typeof initialState, action: AuthAction): typeof ini
         ...state,
         user: action.payload,
         isAuthenticated: !!action.payload,
+        isAnonymous: false,
         isLoading: false,
         error: null,
       }
@@ -54,6 +58,7 @@ function authReducer(state: typeof initialState, action: AuthAction): typeof ini
         ...state,
         user: action.payload,
         isAuthenticated: true,
+        isAnonymous: false,
         isLoading: false,
         error: null,
       }
@@ -63,6 +68,7 @@ function authReducer(state: typeof initialState, action: AuthAction): typeof ini
         ...state,
         user: null,
         isAuthenticated: false,
+        isAnonymous: true,
         isLoading: false,
         error: null,
         messages: [],
@@ -73,6 +79,7 @@ function authReducer(state: typeof initialState, action: AuthAction): typeof ini
         ...state,
         user: action.payload,
         isAuthenticated: true,
+        isAnonymous: false,
         isLoading: false,
         error: null,
       }
@@ -101,6 +108,25 @@ function authReducer(state: typeof initialState, action: AuthAction): typeof ini
             ? { ...message, isRead: true, readAt: new Date().toISOString() }
             : message
         ),
+      }
+
+    case 'SET_ANONYMOUS':
+      return {
+        ...state,
+        isAnonymous: action.payload,
+        isAuthenticated: !action.payload,
+        user: action.payload ? null : state.user,
+      }
+
+    case 'CONVERT_ANONYMOUS_TO_USER':
+      // Konvertiert einen anonymen Nutzer zu einem registrierten Nutzer
+      return {
+        ...state,
+        user: action.payload,
+        isAuthenticated: true,
+        isAnonymous: false,
+        isLoading: false,
+        error: null,
       }
 
     default:
@@ -288,6 +314,71 @@ export function useAuthActions() {
 
     clearError: () => {
       dispatch({ type: 'SET_ERROR', payload: null })
+    },
+
+    setAnonymous: (isAnonymous: boolean) => {
+      dispatch({ type: 'SET_ANONYMOUS', payload: isAnonymous })
+    },
+
+    continueAsAnonymous: () => {
+      dispatch({ type: 'SET_ANONYMOUS', payload: true })
+    },
+
+    convertAnonymousToUser: async (userData: {
+      email: string
+      firstName: string
+      lastName: string
+      salutation: 'HERR' | 'FRAU' | 'DIVERS'
+      phone?: string
+      password: string
+    }) => {
+      dispatch({ type: 'SET_LOADING', payload: true })
+
+      try {
+        // Simulate API call
+        await new Promise(resolve => setTimeout(resolve, 1500))
+
+        // Get existing anonymous application data
+        const existingApplicationId = localStorage.getItem('currentApplicationId')
+
+        const user: User = {
+          id: `user_${Date.now()}`,
+          email: userData.email,
+          firstName: userData.firstName,
+          lastName: userData.lastName,
+          isRegistered: true,
+          registrationDate: new Date().toISOString(),
+          lastLogin: new Date().toISOString(),
+          profile: {
+            salutation: userData.salutation,
+            phone: userData.phone,
+            preferences: {
+              language: 'de',
+              notifications: {
+                email: true,
+                sms: false,
+                push: true,
+              },
+              newsletter: false,
+            },
+          },
+        }
+
+        // Migriere anonyme Daten zum neuen User
+        if (existingApplicationId) {
+          const anonymousData = localStorage.getItem(`application_${existingApplicationId}`)
+          if (anonymousData) {
+            // Speichere die Daten unter dem neuen User
+            localStorage.setItem(`application_${user.id}_${existingApplicationId}`, anonymousData)
+          }
+        }
+
+        dispatch({ type: 'CONVERT_ANONYMOUS_TO_USER', payload: user })
+        return user
+      } catch (error) {
+        dispatch({ type: 'SET_ERROR', payload: 'Konvertierung fehlgeschlagen' })
+        throw error
+      }
     },
   }
 }

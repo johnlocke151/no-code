@@ -23,7 +23,7 @@ export default function FordersuchwePage() {
     const filteredResults = filterFundingPrograms(MOCK_FUNDING_PROGRAMS, filters)
     setResults(filteredResults)
     
-    // Check if Sachsen-Anhalt WEITERBILDUNG should be highlighted
+    // Check if Demo WEITERBILDUNG should be highlighted
     setHighlightSachsenAnhalt(checkSachsenAnhaltWeiterbildung(filters))
   }, [filters])
 
@@ -46,30 +46,39 @@ export default function FordersuchwePage() {
   const hasActiveFilters = Object.values(filters).some(value => value !== '')
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* IB Header */}
-      <header className="ib-header">
-        <div className="container mx-auto px-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      {/* Modern Header */}
+      <header className="bg-white/90 backdrop-blur-xl border-b border-slate-200/60 shadow-lg sticky top-0 z-50">
+        <div className="container mx-auto px-6">
           {/* Top Navigation */}
-          <div className="flex items-center justify-between py-3 border-b border-white/20">
+          <div className="flex items-center justify-between py-4 border-b border-slate-100">
             <div className="flex items-center space-x-8">
-              <div className="flex items-center space-x-3">
-                <div className="h-8 w-8 rounded bg-white/20 flex items-center justify-center">
+              <div className="flex items-center space-x-4">
+                <div className="h-10 w-10 bg-gradient-to-r from-primary to-accent rounded-xl flex items-center justify-center shadow-md">
                   <span className="text-white font-bold text-sm">IB</span>
                 </div>
-                <span className="text-white font-medium">Investitionsbank Sachsen-Anhalt</span>
+                <div>
+                  <span className="text-slate-900 font-bold text-lg">Investitionsbank</span>
+                  <div className="text-slate-600 text-sm font-medium">Demo</div>
+                </div>
               </div>
-              <nav className="hidden lg:flex items-center space-x-6">
-                <span className="text-white/90 hover:text-white transition-colors cursor-pointer">Unternehmen</span>
-                <span className="text-white font-medium">Privatpersonen</span>
-                <span className="text-white/90 hover:text-white transition-colors cursor-pointer">Öffentliche Einrichtungen</span>
-                <span className="text-white/90 hover:text-white transition-colors cursor-pointer">Gründer</span>
-                <span className="text-white/90 hover:text-white transition-colors cursor-pointer">Gesundheit & Pflege</span>
+              <nav className="hidden lg:flex items-center space-x-8">
+                <span className="text-slate-600 hover:text-primary transition-colors cursor-pointer font-medium">Unternehmen</span>
+                <span className="text-primary font-bold relative">
+                  Privatpersonen
+                  <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-primary to-accent"></div>
+                </span>
+                <span className="text-slate-600 hover:text-primary transition-colors cursor-pointer font-medium">Öffentliche Einrichtungen</span>
+                <span className="text-slate-600 hover:text-primary transition-colors cursor-pointer font-medium">Gründer</span>
+                <span className="text-slate-600 hover:text-primary transition-colors cursor-pointer font-medium">Gesundheit & Pflege</span>
               </nav>
             </div>
-            <div className="flex items-center space-x-4">
-              <span className="text-white/90 text-sm">📞 0800 56 007 57</span>
-              <Link href="/portal" className="text-white/90 hover:text-white transition-colors text-sm">
+            <div className="flex items-center space-x-6">
+              <div className="flex items-center space-x-2 bg-slate-100 px-3 py-1.5 rounded-full">
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span className="text-slate-700 text-sm font-medium">0800 56 007 57</span>
+              </div>
+              <Link href="/portal" className="bg-gradient-to-r from-primary to-accent text-white px-4 py-2 rounded-lg hover:shadow-md transition-all duration-200 text-sm font-semibold">
                 ANMELDEN
               </Link>
             </div>
@@ -77,156 +86,202 @@ export default function FordersuchwePage() {
 
           {/* Main Header */}
           <div className="py-8">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
-                <Link href="/" className="text-white/90 hover:text-white transition-colors text-sm">
+            <div className="flex items-center justify-between mb-6">
+              <nav className="flex items-center space-x-3 text-sm">
+                <Link href="/" className="text-slate-600 hover:text-primary transition-colors font-medium">
                   Startseite
                 </Link>
-                <span className="text-white/60">→</span>
-                <span className="text-white text-sm">Förderfinder</span>
-              </div>
+                <div className="w-1 h-1 bg-slate-400 rounded-full"></div>
+                <span className="text-slate-900 font-semibold">Förderfinder</span>
+              </nav>
             </div>
-            
-            <h1 className="text-4xl font-bold text-white mt-4 mb-2">
-              FÖRDERFINDER
-            </h1>
-            <p className="text-white/90 text-lg">
-              Beantragen Sie hier Förderungen und Finanzierungen der Investitionsbank Sachsen-Anhalt.<br />
-              Ihre Vorteile: jederzeit verfügbar, digital und sicher, übersichtlich und transparent
-            </p>
+
+            <div className="text-center max-w-4xl mx-auto">
+              <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+                <Search className="w-4 h-4 mr-2" />
+                Förderungen finden & beantragen
+              </div>
+              <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                <span className="text-primary">FÖRDER</span><span className="text-slate-900">FINDER</span>
+              </h1>
+              <p className="text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                Entdecken Sie passende Förderungen und Finanzierungen der Demo Investitionsbank.
+                <br />
+                <span className="font-semibold text-slate-900">Jederzeit verfügbar • Digital & sicher • Transparent</span>
+              </p>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="flex min-h-screen">
-        {/* Sidebar Filter */}
-        <div className="w-80 flex-shrink-0">
-          <div className="ib-filter-sidebar h-full">
-            <h2 className="text-xl font-bold text-white mb-6">FÖRDERFINDER</h2>
-            
-            <div className="ib-filter-field">
-              <label className="ib-filter-label">Sie sind eine</label>
-              <select
-                className="ib-filter-select"
-                value={filters.targetAudience}
-                onChange={(e) => handleFilterChange('targetAudience', e.target.value)}
-              >
-                <option value="">Auswahl treffen</option>
-                <option value="PRIVATPERSON">Privatperson</option>
-                <option value="FREIBERUFLER">Freiberufler</option>
-                <option value="EXISTENZGRÜNDER">Existenzgründer</option>
-                <option value="UNTERNEHMEN">Unternehmen</option>
-                <option value="BANK">Bank/Sparkasse</option>
-              </select>
+      <main className="container mx-auto px-6 py-8">
+        <div className="flex gap-8 max-w-7xl mx-auto">
+          {/* Modern Sidebar Filter */}
+          <div className="w-80 flex-shrink-0">
+            <div className="bg-white/80 backdrop-blur-lg border border-slate-200/60 rounded-2xl shadow-lg p-6 sticky top-24">
+            <div className="flex items-center space-x-3 mb-8">
+              <div className="w-8 h-8 bg-gradient-to-r from-primary to-accent rounded-lg flex items-center justify-center">
+                <Filter className="w-4 h-4 text-white" />
+              </div>
+              <h2 className="text-xl font-bold text-slate-900">Filter</h2>
             </div>
 
-            <div className="ib-filter-field">
-              <label className="ib-filter-label">Branche</label>
-              <select
-                className="ib-filter-select"
-                value={filters.industry}
-                onChange={(e) => handleFilterChange('industry', e.target.value)}
-              >
-                <option value="">Auswahl treffen</option>
-                <option value="PRIVATPERSON">Privatperson</option>
-                <option value="DIENSTLEISTUNGEN">Dienstleistungen</option>
-                <option value="FORSCHUNG_ENTWICKLUNG">Forschung und Entwicklung</option>
-                <option value="HERSTELLUNG">Herstellung von Gütern</option>
-                <option value="HANDEL">Handel</option>
-                <option value="TECHNOLOGIE">Technologie</option>
-                <option value="GESUNDHEIT">Gesundheit</option>
-                <option value="BILDUNG">Bildung</option>
-              </select>
+            <div className="space-y-6">
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-3">Sie sind eine</label>
+                <select
+                  className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                  value={filters.targetAudience}
+                  onChange={(e) => handleFilterChange('targetAudience', e.target.value)}
+                >
+                  <option value="" className="text-slate-400">Auswahl treffen</option>
+                  <option value="PRIVATPERSON">Privatperson</option>
+                  <option value="FREIBERUFLER">Freiberufler</option>
+                  <option value="EXISTENZGRÜNDER">Existenzgründer</option>
+                  <option value="UNTERNEHMEN">Unternehmen</option>
+                  <option value="BANK">Bank/Sparkasse</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-3">Branche</label>
+                <select
+                  className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                  value={filters.industry}
+                  onChange={(e) => handleFilterChange('industry', e.target.value)}
+                >
+                  <option value="" className="text-slate-400">Auswahl treffen</option>
+                  <option value="PRIVATPERSON">Privatperson</option>
+                  <option value="DIENSTLEISTUNGEN">Dienstleistungen</option>
+                  <option value="FORSCHUNG_ENTWICKLUNG">Forschung und Entwicklung</option>
+                  <option value="HERSTELLUNG">Herstellung von Gütern</option>
+                  <option value="HANDEL">Handel</option>
+                  <option value="TECHNOLOGIE">Technologie</option>
+                  <option value="GESUNDHEIT">Gesundheit</option>
+                  <option value="BILDUNG">Bildung</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-3">Wofür benötigen Sie die Förderung?</label>
+                <select
+                  className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                  value={filters.purpose}
+                  onChange={(e) => handleFilterChange('purpose', e.target.value)}
+                >
+                  <option value="" className="text-slate-400">Auswahl treffen</option>
+                  <option value="AUSBILDUNG_WEITERBILDUNG">Ausbildung/Weiterbildung</option>
+                  <option value="EXISTENZGRÜNDUNG">Existenzgründung</option>
+                  <option value="DIGITALISIERUNG">Digitalisierung</option>
+                  <option value="FORSCHUNG_INNOVATION">Forschung und Innovation</option>
+                  <option value="EXPANSION">Expansion</option>
+                  <option value="MODERNISIERUNG">Modernisierung</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-3">Was benötigen Sie?</label>
+                <select
+                  className="w-full px-4 py-3 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+                  value={filters.type}
+                  onChange={(e) => handleFilterChange('type', e.target.value)}
+                >
+                  <option value="" className="text-slate-400">Auswahl treffen</option>
+                  <option value="ZUSCHUSS">Zuschuss</option>
+                  <option value="DARLEHEN">Darlehen</option>
+                  <option value="BÜRGSCHAFT">Bürgschaft/Garantie</option>
+                </select>
+              </div>
             </div>
 
-            <div className="ib-filter-field">
-              <label className="ib-filter-label">Wofür benötigen Sie die Förderung?</label>
-              <select
-                className="ib-filter-select"
-                value={filters.purpose}
-                onChange={(e) => handleFilterChange('purpose', e.target.value)}
-              >
-                <option value="">Auswahl treffen</option>
-                <option value="AUSBILDUNG_WEITERBILDUNG">Ausbildung/Weiterbildung</option>
-                <option value="EXISTENZGRÜNDUNG">Existenzgründung</option>
-                <option value="DIGITALISIERUNG">Digitalisierung</option>
-                <option value="FORSCHUNG_INNOVATION">Forschung und Innovation</option>
-                <option value="EXPANSION">Expansion</option>
-                <option value="MODERNISIERUNG">Modernisierung</option>
-              </select>
-            </div>
-
-            <div className="ib-filter-field">
-              <label className="ib-filter-label">Was benötigen Sie?</label>
-              <select
-                className="ib-filter-select"
-                value={filters.type}
-                onChange={(e) => handleFilterChange('type', e.target.value)}
-              >
-                <option value="">Auswahl treffen</option>
-                <option value="ZUSCHUSS">Zuschuss</option>
-                <option value="DARLEHEN">Darlehen</option>
-                <option value="BÜRGSCHAFT">Bürgschaft/Garantie</option>
-              </select>
-            </div>
-
-            <button
-              className="ib-filter-button mt-6 w-full"
-              onClick={() => {}}
-            >
-              {results.length} ERGEBNISSE ANZEIGEN
-            </button>
-
-            {hasActiveFilters && (
+            <div className="mt-8 space-y-3">
               <button
-                onClick={clearFilters}
-                className="w-full mt-3 text-sm text-white/80 hover:text-white underline"
+                className="w-full bg-gradient-to-r from-primary to-accent text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200"
+                onClick={() => {}}
               >
-                Filter zurücksetzen
+                {results.length} Ergebnisse anzeigen
               </button>
-            )}
+
+              {hasActiveFilters && (
+                <button
+                  onClick={clearFilters}
+                  className="w-full text-sm text-slate-600 hover:text-slate-900 underline underline-offset-2 hover:no-underline transition-all"
+                >
+                  Filter zurücksetzen
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Main Content */}
-        <div className="flex-1 p-8 bg-white">
+          {/* Main Content */}
+          <div className="flex-1">
           <div className="mb-8">
-            <div className="text-sm text-gray-600 mb-2">
-              <Link href="/" className="hover:text-blue-600">Vorlesen</Link>
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2 bg-slate-100 px-3 py-1.5 rounded-full">
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                  <span className="text-slate-700 text-sm font-medium">{results.length} Programme gefunden</span>
+                </div>
+                {hasActiveFilters && (
+                  <div className="flex items-center space-x-2 bg-primary/10 px-3 py-1.5 rounded-full">
+                    <Filter className="w-3 h-3 text-primary" />
+                    <span className="text-primary text-sm font-medium">Filter aktiv</span>
+                  </div>
+                )}
+              </div>
+              <Link href="/" className="text-slate-600 hover:text-primary transition-colors text-sm font-medium">
+                🔊 Vorlesen
+              </Link>
             </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              FÖRDERFINDER
-            </h1>
-            <p className="text-lg text-gray-600">
-              {results.length} Suchergebnisse
-            </p>
+
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-slate-900 mb-3">
+                Ihre <span className="text-primary">Förderungen</span>
+              </h2>
+              <p className="text-lg text-slate-600">
+                Entdecken Sie die passenden Programme für Ihre Bedürfnisse
+              </p>
+            </div>
           </div>
 
-          {/* Special Highlight for Sachsen-Anhalt WEITERBILDUNG */}
+          {/* Special Highlight for Demo WEITERBILDUNG */}
           {highlightSachsenAnhalt && (
-            <div className="bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-200 rounded-lg p-6 mb-6">
-              <div className="flex items-start space-x-4">
+            <div className="bg-gradient-to-r from-emerald-50 via-cyan-50 to-blue-50 border-2 border-emerald-200 rounded-2xl p-8 mb-8 shadow-lg">
+              <div className="flex items-start space-x-6">
                 <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                    <Search className="h-6 w-6 text-green-600" />
+                  <div className="w-16 h-16 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg">
+                    <Search className="h-8 w-8 text-white" />
                   </div>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                    Perfekte Übereinstimmung gefunden!
+                  <div className="flex items-center space-x-2 mb-3">
+                    <div className="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                    <span className="text-emerald-700 text-sm font-semibold uppercase tracking-wide">Perfekte Übereinstimmung</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                    Demo WEITERBILDUNG empfohlen!
                   </h3>
-                  <p className="text-gray-700 mb-4">
-                    Basierend auf Ihrer Auswahl empfehlen wir Ihnen besonders das Programm 
-                    <strong> "Sachsen-Anhalt WEITERBILDUNG"</strong>. 
-                    Diese Förderung passt optimal zu Ihren Angaben.
+                  <p className="text-slate-700 mb-6 leading-relaxed">
+                    Basierend auf Ihrer Auswahl haben wir das perfekte Programm für Sie identifiziert.
+                    <strong className="text-slate-900"> "Demo WEITERBILDUNG"</strong> passt optimal zu Ihren Angaben
+                    und bietet Ihnen die bestmögliche Förderung.
                   </p>
-                  <Link 
-                    href="/programme/sachsen-anhalt-weiterbildung"
-                    className="btn-primary inline-flex items-center space-x-2"
-                  >
-                    <span>Programm ansehen</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Link
+                      href="/programme/demo-weiterbildung"
+                      className="inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-emerald-500 to-cyan-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200"
+                    >
+                      <span>Programm ansehen</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href={`/antrag/start?programId=demo-weiterbildung`}
+                      className="inline-flex items-center justify-center space-x-2 bg-white text-emerald-600 border-2 border-emerald-200 px-6 py-3 rounded-xl font-semibold hover:bg-emerald-50 transition-all duration-200"
+                    >
+                      <span>Sofort beantragen</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -235,85 +290,100 @@ export default function FordersuchwePage() {
           {/* Results */}
           <div className="space-y-6">
             {results.length === 0 ? (
-              <div className="text-center py-12">
-                <Search className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-medium text-gray-900 mb-2">
+              <div className="text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div className="w-16 h-16 bg-gradient-to-r from-slate-100 to-slate-200 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                  <Search className="h-8 w-8 text-slate-400" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-3">
                   Keine Programme gefunden
                 </h3>
-                <p className="text-gray-600 mb-4">
-                  Versuchen Sie andere Filterkriterien oder setzen Sie die Filter zurück.
+                <p className="text-slate-600 mb-8 max-w-md mx-auto">
+                  Versuchen Sie andere Filterkriterien oder setzen Sie die Filter zurück,
+                  um alle verfügbaren Programme zu sehen.
                 </p>
-                <button onClick={clearFilters} className="btn-primary">
+                <button
+                  onClick={clearFilters}
+                  className="bg-gradient-to-r from-primary to-accent text-white px-8 py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200"
+                >
                   Filter zurücksetzen
                 </button>
               </div>
             ) : (
               results.map((program) => (
-                <div 
-                  key={program.id} 
-                  className={`bg-gray-50 rounded-lg border hover:shadow-md transition-shadow ${
-                    program.id === 'sachsen-anhalt-weiterbildung' && highlightSachsenAnhalt 
-                      ? 'ring-2 ring-green-200 border-green-300' 
-                      : 'border-gray-200'
+                <div
+                  key={program.id}
+                  className={`bg-white rounded-2xl border shadow-sm hover:shadow-lg transition-all duration-200 overflow-hidden ${
+                    program.id === 'demo-weiterbildung' && highlightSachsenAnhalt
+                      ? 'ring-2 ring-emerald-200 border-emerald-300 shadow-emerald-100'
+                      : 'border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <div className="p-6">
-                    <div className="flex justify-between items-start mb-4">
+                  <div className="p-8">
+                    <div className="flex justify-between items-start mb-6">
                       <div className="flex-1">
-                        <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                          {program.name}
-                        </h3>
-                        <p className="text-gray-600 mb-3">
+                        <div className="flex items-center space-x-3 mb-3">
+                          <h3 className="text-2xl font-bold text-slate-900">
+                            {program.name}
+                          </h3>
+                          {program.id === 'demo-weiterbildung' && highlightSachsenAnhalt && (
+                            <div className="flex items-center space-x-1 bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full text-xs font-semibold">
+                              <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>
+                              <span>Empfohlen</span>
+                            </div>
+                          )}
+                        </div>
+                        <p className="text-slate-600 mb-4 leading-relaxed">
                           {program.shortDescription}
                         </p>
-                        <div className="flex items-center text-sm text-gray-500 space-x-4">
-                          <span className="flex items-center space-x-1">
-                            <Building className="h-4 w-4" />
-                            <span>{program.provider}</span>
-                          </span>
-                          <span className="flex items-center space-x-1">
-                            <Euro className="h-4 w-4" />
-                            <span>{program.amount.min.toLocaleString()} - {program.amount.max.toLocaleString()} €</span>
-                          </span>
-                          <span className="flex items-center space-x-1">
-                            <Clock className="h-4 w-4" />
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                          <div className="flex items-center space-x-2 text-slate-600">
+                            <Building className="h-4 w-4 text-slate-400" />
+                            <span className="font-medium">{program.provider}</span>
+                          </div>
+                          <div className="flex items-center space-x-2 text-slate-600">
+                            <Euro className="h-4 w-4 text-slate-400" />
+                            <span className="font-bold text-slate-900">
+                              {program.amount.min.toLocaleString()} - {program.amount.max.toLocaleString()} €
+                            </span>
+                          </div>
+                          <div className="flex items-center space-x-2 text-slate-600">
+                            <Clock className="h-4 w-4 text-slate-400" />
                             <span>{program.processingTime}</span>
-                          </span>
+                          </div>
                         </div>
                       </div>
-                      <div className="flex flex-col items-end space-y-2 ml-4">
-                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                          program.type === 'ZUSCHUSS' ? 'bg-green-100 text-green-800' :
+                      <div className="flex flex-col items-end space-y-3 ml-6">
+                        <span className={`px-4 py-2 rounded-xl text-sm font-semibold shadow-sm ${
+                          program.type === 'ZUSCHUSS' ? 'bg-emerald-100 text-emerald-800' :
                           program.type === 'DARLEHEN' ? 'bg-blue-100 text-blue-800' :
                           'bg-purple-100 text-purple-800'
                         }`}>
                           {program.type}
                         </span>
-                        <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                        <span className="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700">
                           {program.category}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-4 text-sm text-gray-600">
-                        <span className="flex items-center space-x-1">
-                          <Users className="h-4 w-4" />
-                          <span>{program.targetAudience.join(', ')}</span>
-                        </span>
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-6 border-t border-slate-100">
+                      <div className="flex items-center space-x-2 text-sm text-slate-600">
+                        <Users className="h-4 w-4 text-slate-400" />
+                        <span className="font-medium">{program.targetAudience.join(', ')}</span>
                       </div>
-                      <div className="flex space-x-3">
-                        <Link 
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        <Link
                           href={program.detailsUrl}
-                          className="btn-secondary"
+                          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 border border-slate-300 rounded-xl hover:bg-slate-200 hover:text-slate-900 transition-all duration-200"
                         >
                           Details ansehen
                         </Link>
-                        <Link 
+                        <Link
                           href={`/antrag/start?programId=${program.id}`}
-                          className="btn-primary"
+                          className="inline-flex items-center justify-center space-x-2 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-primary to-accent rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-200"
                         >
-                          Jetzt beantragen
+                          <span>Jetzt beantragen</span>
+                          <ArrowRight className="h-4 w-4" />
                         </Link>
                       </div>
                     </div>
@@ -325,24 +395,34 @@ export default function FordersuchwePage() {
 
           {/* CTA Section */}
           {results.length > 0 && (
-            <div className="bg-blue-50 rounded-lg p-8 mt-12 text-center">
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">
+            <div className="bg-gradient-to-r from-blue-50 via-cyan-50 to-blue-50 border border-blue-200 rounded-2xl p-8 mt-12 text-center shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-r from-primary to-accent rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Users className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">
                 Benötigen Sie Unterstützung?
               </h3>
-              <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-                Unsere Förderberater helfen Ihnen gerne bei der Auswahl des passenden Programms 
-                und unterstützen Sie bei der Antragstellung.
+              <p className="text-lg text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+                Unsere erfahrenen Förderberater helfen Ihnen gerne bei der Auswahl des passenden Programms
+                und unterstützen Sie kostenlos bei der Antragstellung.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/portal" className="btn-primary">
-                  Kostenlose Beratung anfragen
+              <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-lg mx-auto">
+                <Link
+                  href="/portal"
+                  className="inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-primary to-accent text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg hover:scale-105 transition-all duration-200"
+                >
+                  <span>Kostenlose Beratung anfragen</span>
                 </Link>
-                <a href="tel:0391-56789-123" className="btn-secondary">
-                  0391 56789-123
+                <a
+                  href="tel:0391-56789-123"
+                  className="inline-flex items-center justify-center space-x-2 bg-white text-primary border-2 border-primary/20 px-8 py-4 rounded-xl font-semibold hover:bg-primary/5 hover:border-primary/40 transition-all duration-200"
+                >
+                  <span>📞 0800 123 4567</span>
                 </a>
               </div>
             </div>
           )}
+          </div>
         </div>
       </main>
     </div>

@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Euro, Clock, Users, FileText, CheckCircle, Phone, Mail, MapPin } from 'lucide-react'
 
-export default function SachsenAnhaltWeiterbildungPage() {
+export default function DemoWeiterbildungPage() {
   const program = {
-    id: 'sachsen-anhalt-weiterbildung',
-    name: 'Sachsen-Anhalt WEITERBILDUNG',
-    provider: 'Investitionsbank Sachsen-Anhalt',
+    id: 'demo-weiterbildung',
+    name: 'Demo WEITERBILDUNG',
+    provider: 'Demo Investitionsbank',
     category: 'WEITERBILDUNG',
     type: 'ZUSCHUSS',
     amount: {
@@ -15,18 +15,18 @@ export default function SachsenAnhaltWeiterbildungPage() {
     },
     processingTime: '4-6 Wochen',
     description: 'Förderung der beruflichen Weiterbildung für Privatpersonen, Freiberufler und kleine Unternehmen zur Stärkung der beruflichen Qualifikation und Anpassung an neue Technologien.',
-    detailedDescription: `Das Förderprogramm "Sachsen-Anhalt WEITERBILDUNG" unterstützt Privatpersonen, Freiberufler und Beschäftigte kleiner Unternehmen bei der beruflichen Weiterbildung. 
+    detailedDescription: `Das Förderprogramm "Demo WEITERBILDUNG" unterstützt Privatpersonen, Freiberufler und Beschäftigte kleiner Unternehmen bei der beruflichen Weiterbildung. 
 
 Ziel ist es, die beruflichen Qualifikationen zu stärken, die Anpassung an neue Technologien zu fördern und die Beschäftigungsfähigkeit zu erhöhen. Die Förderung erfolgt als nicht rückzahlbarer Zuschuss zu den Weiterbildungskosten.
 
 Das Programm richtet sich insbesondere an Personen, die sich durch eine Weiterbildungsmaßnahme neue berufliche Perspektiven erschließen oder ihre bestehenden Qualifikationen erweitern möchten.`,
     targetAudience: [
-      'Privatpersonen mit Hauptwohnsitz in Sachsen-Anhalt',
-      'Freiberufler mit Tätigkeitsschwerpunkt in Sachsen-Anhalt',
+      'Privatpersonen mit Hauptwohnsitz in Demo Region',
+      'Freiberufler mit Tätigkeitsschwerpunkt in Demo Region',
       'Beschäftigte kleiner Unternehmen (bis 50 Mitarbeiter)'
     ],
     requirements: [
-      'Hauptwohnsitz oder Tätigkeitsschwerpunkt in Sachsen-Anhalt',
+      'Hauptwohnsitz oder Tätigkeitsschwerpunkt in Demo Region',
       'Mindestalter 25 Jahre',
       'Berufstätigkeit, Arbeitslosigkeit oder Elternzeit',
       'Weiterbildungsmaßnahme muss zertifiziert und anerkannt sein',
@@ -93,9 +93,9 @@ Das Programm richtet sich insbesondere an Personen, die sich durch eine Weiterbi
     contact: {
       department: 'Team Weiterbildungsförderung',
       name: 'Frau Schmidt',
-      phone: '0391 56789-123',
-      email: 'weiterbildung@ib-sachsen-anhalt.de',
-      address: 'Domplatz 12, 39104 Magdeburg',
+      phone: '0800 123 4567',
+      email: 'weiterbildung@demo-investitionsbank.de',
+      address: 'Demo Straße 1, 12345 Demo Stadt',
       hours: 'Mo-Do: 8:00-16:00 Uhr, Fr: 8:00-14:00 Uhr'
     }
   }

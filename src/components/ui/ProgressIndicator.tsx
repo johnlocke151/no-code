@@ -76,41 +76,69 @@ export function StepNavigation({
   const progressPercentage = Math.round((currentStep / totalSteps) * 100)
 
   return (
-    <div className="bg-white border-t border-gray-200 px-6 py-4">
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-sm text-gray-500">
-          Schritt {currentStep} von {totalSteps}
-        </span>
-        <span className="text-sm text-gray-500">
-          {progressPercentage}% abgeschlossen
-        </span>
-      </div>
-      
-      <div className="progress-bar mb-4">
-        <div 
-          className="progress-bar-fill" 
-          style={{ width: `${progressPercentage}%` }}
-        ></div>
+    <div className="bg-white/80 backdrop-blur-lg border border-slate-200/60 rounded-2xl shadow-lg p-8 mt-12">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center space-x-3">
+          <div className="w-10 h-10 bg-gradient-to-r from-primary to-accent rounded-full flex items-center justify-center">
+            <span className="text-white font-bold text-sm">{currentStep}</span>
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-slate-600 uppercase tracking-wide">
+              Schritt {currentStep} von {totalSteps}
+            </div>
+            <div className="text-lg font-bold text-slate-900">
+              {progressPercentage}% abgeschlossen
+            </div>
+          </div>
+        </div>
+        <div className="hidden sm:flex items-center space-x-2">
+          {Array.from({ length: totalSteps }, (_, i) => (
+            <div
+              key={i}
+              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                i < currentStep
+                  ? 'bg-gradient-to-r from-primary to-accent shadow-sm'
+                  : i === currentStep - 1
+                  ? 'bg-primary/50 ring-2 ring-primary/30'
+                  : 'bg-slate-200'
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
-      <div className="flex justify-between">
+      <div className="relative mb-6">
+        <div className="progress-bar h-2 bg-slate-100">
+          <div
+            className="progress-bar-fill bg-gradient-to-r from-primary to-accent shadow-sm transition-all duration-500 ease-out"
+            style={{ width: `${progressPercentage}%` }}
+          ></div>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-4 sm:justify-between">
         <button
           onClick={onPrevious}
           disabled={!canGoPrevious || isLoading}
-          className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 border border-slate-300 rounded-xl hover:bg-slate-200 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
         >
           {previousButtonText}
         </button>
-        
+
         <button
           onClick={onNext}
           disabled={!canGoNext || isLoading}
-          className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center space-x-2"
+          className="inline-flex items-center justify-center px-8 py-3 text-sm font-semibold text-white bg-gradient-to-r from-primary to-accent rounded-xl hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all duration-200 space-x-2"
         >
           {isLoading && (
-            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+            <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
           )}
           <span>{nextButtonText}</span>
+          {!isLoading && (
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          )}
         </button>
       </div>
     </div>

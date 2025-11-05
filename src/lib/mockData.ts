@@ -4,11 +4,11 @@ import { Message } from '@/types/user'
 // Mock funding programs data
 export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
   {
-    id: 'sachsen-anhalt-weiterbildung',
-    name: 'Sachsen-Anhalt WEITERBILDUNG',
+    id: 'demo-weiterbildung',
+    name: 'Demo WEITERBILDUNG',
     description: 'Förderung der beruflichen Weiterbildung für Privatpersonen, Freiberufler und kleine Unternehmen zur Stärkung der beruflichen Qualifikation und Anpassung an neue Technologien.',
     shortDescription: 'Berufliche Weiterbildungsförderung für Privatpersonen und Freiberufler',
-    provider: 'Investitionsbank Sachsen-Anhalt',
+    provider: 'Demo Investitionsbank',
     category: 'WEITERBILDUNG',
     type: 'ZUSCHUSS',
     targetAudience: ['PRIVATPERSON', 'FREIBERUFLER'],
@@ -20,7 +20,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       currency: 'EUR'
     },
     requirements: [
-      'Hauptwohnsitz in Sachsen-Anhalt',
+      'Hauptwohnsitz in Demo Region',
       'Mindestalter 25 Jahre',
       'Berufstätigkeit oder Arbeitslosigkeit',
       'Weiterbildungsmaßnahme muss zertifiziert sein',
@@ -36,10 +36,10 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     processingTime: '4-6 Wochen',
     contactInfo: {
       name: 'Team Weiterbildungsförderung',
-      email: 'weiterbildung@ib-sachsen-anhalt.de',
-      phone: '0391 56789-123'
+      email: 'weiterbildung@demo-investitionsbank.de',
+      phone: '0800 123 4567'
     },
-    detailsUrl: '/programme/sachsen-anhalt-weiterbildung',
+    detailsUrl: '/programme/demo-weiterbildung',
     isActive: true
   },
   {
@@ -281,7 +281,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     name: 'Bürgschaftsbank - Ausfallbürgschaften',
     description: 'Ausfallbürgschaften für mittelständische Unternehmen zur Unterstützung bei der Finanzierung von Investitionen und Betriebsmitteln.',
     shortDescription: 'Ausfallbürgschaften für Mittelstandsfinanzierung',
-    provider: 'Bürgschaftsbank Sachsen-Anhalt',
+    provider: 'Demo Bürgschaftsbank',
     category: 'EXISTENZGRÜNDUNG',
     type: 'BÜRGSCHAFT',
     targetAudience: ['UNTERNEHMEN', 'EXISTENZGRÜNDER'],
@@ -294,7 +294,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     },
     requirements: [
       'Mittelständisches Unternehmen',
-      'Sitz in Sachsen-Anhalt',
+      'Sitz in Demo Region',
       'Tragfähiges Geschäftskonzept',
       'Ausreichende Sicherheiten nicht vorhanden',
       'Hausbank-Finanzierung erforderlich'
@@ -308,9 +308,9 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     ],
     processingTime: '4-6 Wochen',
     contactInfo: {
-      name: 'Bürgschaftsbank Sachsen-Anhalt',
+      name: 'Demo Bürgschaftsbank',
       email: 'info@bb-lsa.de',
-      phone: '0391 7355-0'
+      phone: '0800 456 7890'
     },
     detailsUrl: '/programme/buergschaftsbank-garantie',
     isActive: true
@@ -320,7 +320,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     name: 'Innovationsgutschein Plus',
     description: 'Förderung für kleine und mittlere Unternehmen zur Durchführung von Innovationsprojekten in Zusammenarbeit mit Forschungseinrichtungen.',
     shortDescription: 'Innovationsförderung für KMU bei F&E-Kooperationen',
-    provider: 'Investitionsbank Sachsen-Anhalt',
+    provider: 'Demo Investitionsbank',
     category: 'FORSCHUNG',
     type: 'ZUSCHUSS',
     targetAudience: ['UNTERNEHMEN'],
@@ -332,7 +332,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       currency: 'EUR'
     },
     requirements: [
-      'KMU mit Sitz in Sachsen-Anhalt',
+      'KMU mit Sitz in Demo Region',
       'Kooperation mit Forschungseinrichtung',
       'Innovatives Projekt',
       'Verwertungsperspektive',
@@ -348,8 +348,8 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     processingTime: '6-8 Wochen',
     contactInfo: {
       name: 'Team Innovation',
-      email: 'innovation@ib-sachsen-anhalt.de',
-      phone: '0391 56789-456'
+      email: 'innovation@demo-investitionsbank.de',
+      phone: '0800 123 4568'
     },
     detailsUrl: '/programme/innovation-voucher',
     isActive: true
@@ -430,7 +430,7 @@ export function filterFundingPrograms(programs: FundingProgram[], filters: Fundi
   })
 }
 
-// Special logic for Sachsen-Anhalt WEITERBILDUNG
+// Special logic for Demo WEITERBILDUNG
 export function checkSachsenAnhaltWeiterbildung(filters: FundingFilters): boolean {
   return (
     (filters.targetAudience === 'PRIVATPERSON' || filters.targetAudience === 'FREIBERUFLER') &&
@@ -446,8 +446,8 @@ export function generateMockMessages(userId: string): Message[] {
     {
       id: `msg_${Date.now()}_1`,
       subject: 'Willkommen im Förderportal',
-      content: 'Herzlich willkommen im Förderportal der Investitionsbank Sachsen-Anhalt! Hier finden Sie alle Informationen zu Ihren Anträgen und können neue Förderungen beantragen.',
-      sender: 'Investitionsbank Sachsen-Anhalt',
+      content: 'Herzlich willkommen im Förderportal der Demo Investitionsbank! Hier finden Sie alle Informationen zu Ihren Anträgen und können neue Förderungen beantragen.',
+      sender: 'Demo Investitionsbank',
       recipient: userId,
       sentAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
       isRead: false,

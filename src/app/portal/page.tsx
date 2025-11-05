@@ -3,11 +3,24 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { User, FileText, MessageSquare, Settings, Search, ArrowRight, Clock, CheckCircle, AlertCircle } from 'lucide-react'
+import { useAuth, useAuthActions } from '@/contexts/AuthContext'
 
 export default function PortalPage() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const { state: authState } = useAuth()
+  const { login, register, logout } = useAuthActions()
+
   const [showLoginForm, setShowLoginForm] = useState(false)
   const [showRegisterForm, setShowRegisterForm] = useState(false)
+  const [loginData, setLoginData] = useState({ email: '', password: '' })
+  const [registerData, setRegisterData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    password: '',
+    salutation: 'HERR' as 'HERR' | 'FRAU' | 'DIVERS',
+    phone: '',
+  })
+  const [acceptTerms, setAcceptTerms] = useState(false)
 
   // Mock user data
   const mockUser = {
@@ -16,7 +29,7 @@ export default function PortalPage() {
     applications: [
       {
         id: 'app_001',
-        program: 'Sachsen-Anhalt WEITERBILDUNG',
+        program: 'Demo WEITERBILDUNG',
         status: 'IN_PROGRESS',
         submittedAt: '2024-01-15',
         currentStep: 'Dokumentenprüfung'
@@ -47,16 +60,35 @@ export default function PortalPage() {
     ]
   }
 
-  const handleLogin = () => {
-    setIsLoggedIn(true)
-    setShowLoginForm(false)
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    try {
+      await login(loginData.email, loginData.password)
+      setShowLoginForm(false)
+    } catch (error) {
+      console.error('Login failed:', error)
+    }
+  }
+
+  const handleRegister = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!acceptTerms) {
+      alert('Bitte akzeptieren Sie die AGB und Datenschutzerklärung')
+      return
+    }
+    try {
+      await register(registerData)
+      setShowRegisterForm(false)
+    } catch (error) {
+      console.error('Registration failed:', error)
+    }
   }
 
   const handleLogout = () => {
-    setIsLoggedIn(false)
+    logout()
   }
 
-  if (!isLoggedIn) {
+  if (!authState.isAuthenticated) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50">
         {/* Header */}
@@ -69,7 +101,7 @@ export default function PortalPage() {
                 </div>
                 <div>
                   <h1 className="text-xl font-bold text-gray-900">
-                    Investitionsbank Sachsen-Anhalt
+                    Demo Investitionsbank
                   </h1>
                   <p className="text-sm text-gray-600">Kundenportal</p>
                 </div>
@@ -128,73 +160,152 @@ export default function PortalPage() {
 
               {/* Login Form */}
               {showLoginForm && (
-                <div className="space-y-4">
+                <form onSubmit={handleLogin} className="space-y-4">
                   <div>
                     <label className="form-label">E-Mail</label>
-                    <input type="email" className="form-input" placeholder="ihre.email@beispiel.de" />
+                    <input
+                      type="email"
+                      className="form-input"
+                      placeholder="ihre.email@beispiel.de"
+                      value={loginData.email}
+                      onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
+                      required
+                    />
                   </div>
                   <div>
                     <label className="form-label">Passwort</label>
-                    <input type="password" className="form-input" placeholder="••••••••" />
+                    <input
+                      type="password"
+                      className="form-input"
+                      placeholder="••••••••"
+                      value={loginData.password}
+                      onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                      required
+                    />
                   </div>
                   <div className="flex space-x-3">
-                    <button onClick={handleLogin} className="flex-1 btn-primary">
-                      Anmelden
+                    <button type="submit" className="flex-1 btn-primary" disabled={authState.isLoading}>
+                      {authState.isLoading ? 'Wird angemeldet...' : 'Anmelden'}
                     </button>
-                    <button 
+                    <button
+                      type="button"
                       onClick={() => setShowLoginForm(false)}
                       className="flex-1 btn-secondary"
                     >
                       Abbrechen
                     </button>
                   </div>
+                  {authState.error && (
+                    <div className="text-red-600 text-sm text-center">{authState.error}</div>
+                  )}
                   <div className="text-center">
                     <a href="#" className="text-sm text-blue-600 hover:text-blue-800">
                       Passwort vergessen?
                     </a>
                   </div>
-                </div>
+                </form>
               )}
 
               {/* Register Form */}
               {showRegisterForm && (
-                <div className="space-y-4">
+                <form onSubmit={handleRegister} className="space-y-4">
+                  <div>
+                    <label className="form-label">Anrede</label>
+                    <select
+                      className="form-input"
+                      value={registerData.salutation}
+                      onChange={(e) => setRegisterData({ ...registerData, salutation: e.target.value as 'HERR' | 'FRAU' | 'DIVERS' })}
+                      required
+                    >
+                      <option value="HERR">Herr</option>
+                      <option value="FRAU">Frau</option>
+                      <option value="DIVERS">Divers</option>
+                    </select>
+                  </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="form-label">Vorname</label>
-                      <input type="text" className="form-input" placeholder="Max" />
+                      <input
+                        type="text"
+                        className="form-input"
+                        placeholder="Max"
+                        value={registerData.firstName}
+                        onChange={(e) => setRegisterData({ ...registerData, firstName: e.target.value })}
+                        required
+                      />
                     </div>
                     <div>
                       <label className="form-label">Nachname</label>
-                      <input type="text" className="form-input" placeholder="Mustermann" />
+                      <input
+                        type="text"
+                        className="form-input"
+                        placeholder="Mustermann"
+                        value={registerData.lastName}
+                        onChange={(e) => setRegisterData({ ...registerData, lastName: e.target.value })}
+                        required
+                      />
                     </div>
                   </div>
                   <div>
                     <label className="form-label">E-Mail</label>
-                    <input type="email" className="form-input" placeholder="ihre.email@beispiel.de" />
+                    <input
+                      type="email"
+                      className="form-input"
+                      placeholder="ihre.email@beispiel.de"
+                      value={registerData.email}
+                      onChange={(e) => setRegisterData({ ...registerData, email: e.target.value })}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="form-label">Telefon (optional)</label>
+                    <input
+                      type="tel"
+                      className="form-input"
+                      placeholder="0391 1234567"
+                      value={registerData.phone}
+                      onChange={(e) => setRegisterData({ ...registerData, phone: e.target.value })}
+                    />
                   </div>
                   <div>
                     <label className="form-label">Passwort</label>
-                    <input type="password" className="form-input" placeholder="••••••••" />
+                    <input
+                      type="password"
+                      className="form-input"
+                      placeholder="••••••••"
+                      value={registerData.password}
+                      onChange={(e) => setRegisterData({ ...registerData, password: e.target.value })}
+                      required
+                    />
                   </div>
                   <div className="flex items-center space-x-2">
-                    <input type="checkbox" id="terms" className="form-checkbox" />
+                    <input
+                      type="checkbox"
+                      id="terms"
+                      className="form-checkbox"
+                      checked={acceptTerms}
+                      onChange={(e) => setAcceptTerms(e.target.checked)}
+                    />
                     <label htmlFor="terms" className="text-sm text-gray-700">
                       Ich akzeptiere die <a href="#" className="text-blue-600 hover:text-blue-800">AGB</a> und <a href="#" className="text-blue-600 hover:text-blue-800">Datenschutzerklärung</a>
                     </label>
                   </div>
                   <div className="flex space-x-3">
-                    <button onClick={handleLogin} className="flex-1 btn-primary">
-                      Registrieren
+                    <button type="submit" className="flex-1 btn-primary" disabled={authState.isLoading}>
+                      {authState.isLoading ? 'Wird registriert...' : 'Registrieren'}
                     </button>
-                    <button 
+                    <button
+                      type="button"
                       onClick={() => setShowRegisterForm(false)}
                       className="flex-1 btn-secondary"
                     >
                       Abbrechen
                     </button>
                   </div>
-                </div>
+                  {authState.error && (
+                    <div className="text-red-600 text-sm text-center">{authState.error}</div>
+                  )}
+                </form>
               )}
             </div>
 
@@ -217,7 +328,7 @@ export default function PortalPage() {
                   <Search className="h-5 w-5" />
                   <span>Förderung auswählen</span>
                 </Link>
-                <Link href="/antrag/start?programId=sachsen-anhalt-weiterbildung" className="w-full btn-secondary inline-flex items-center justify-center space-x-2">
+                <Link href="/antrag/start?programId=demo-weiterbildung" className="w-full btn-secondary inline-flex items-center justify-center space-x-2">
                   <FileText className="h-5 w-5" />
                   <span>Direkt zu WEITERBILDUNG</span>
                 </Link>
@@ -280,10 +391,10 @@ export default function PortalPage() {
               Unser Support-Team steht Ihnen gerne zur Verfügung.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:0391-56789-123" className="btn-primary">
+              <a href="tel:0800-123-4567" className="btn-primary">
                 0391 56789-123
               </a>
-              <a href="mailto:info@ib-sachsen-anhalt.de" className="btn-secondary">
+              <a href="mailto:info@demo-investitionsbank.de" className="btn-secondary">
                 E-Mail senden
               </a>
             </div>
@@ -308,7 +419,7 @@ export default function PortalPage() {
                 <h1 className="text-xl font-bold text-gray-900">
                   Kundenportal
                 </h1>
-                <p className="text-sm text-gray-600">Willkommen, {mockUser.name}</p>
+                <p className="text-sm text-gray-600">Willkommen, {authState.user?.firstName} {authState.user?.lastName}</p>
               </div>
             </Link>
             <div className="flex items-center space-x-4">
@@ -327,7 +438,7 @@ export default function PortalPage() {
         {/* Welcome Section */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Willkommen zurück, {mockUser.name}!
+            Willkommen zurück, {authState.user?.firstName} {authState.user?.lastName}!
           </h1>
           <p className="text-gray-600">
             Hier finden Sie eine Übersicht über Ihre Anträge und Nachrichten.

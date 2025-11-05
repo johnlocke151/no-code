@@ -1,7 +1,12 @@
+'use client'
+
 import Link from 'next/link'
-import { ArrowRight, Search, FileText, Users } from 'lucide-react'
+import { ArrowRight, Search, FileText, Users, User, LogOut } from 'lucide-react'
+import { useAuth, useAuthActions } from '@/contexts/AuthContext'
 
 export default function HomePage() {
+  const { state } = useAuth()
+  const { logout } = useAuthActions()
   return (
     <div className="min-h-screen bg-white">
       {/* IB Header */}
@@ -14,7 +19,7 @@ export default function HomePage() {
                 <div className="h-8 w-8 rounded bg-white/20 flex items-center justify-center">
                   <span className="text-white font-bold text-sm">IB</span>
                 </div>
-                <span className="text-white font-medium">Investitionsbank Sachsen-Anhalt</span>
+                <span className="text-white font-medium">Demo Investitionsbank</span>
               </div>
               <nav className="hidden lg:flex items-center space-x-6">
                 <span className="text-white/90 hover:text-white transition-colors cursor-pointer">Unternehmen</span>
@@ -25,10 +30,29 @@ export default function HomePage() {
               </nav>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-white/90 text-sm">📞 0800 56 007 57</span>
-              <Link href="/portal" className="text-white/90 hover:text-white transition-colors text-sm">
-                ANMELDEN
-              </Link>
+              <span className="text-white/90 text-sm">📞 0800 123 4567</span>
+              {state.isAuthenticated && state.user ? (
+                <div className="flex items-center space-x-3">
+                  <Link
+                    href="/portal"
+                    className="flex items-center space-x-2 text-white/90 hover:text-white transition-colors text-sm"
+                  >
+                    <User className="h-4 w-4" />
+                    <span>{state.user.firstName} {state.user.lastName}</span>
+                  </Link>
+                  <button
+                    onClick={logout}
+                    className="flex items-center space-x-1 text-white/90 hover:text-white transition-colors text-sm"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>ABMELDEN</span>
+                  </button>
+                </div>
+              ) : (
+                <Link href="/portal" className="text-white/90 hover:text-white transition-colors text-sm">
+                  ANMELDEN
+                </Link>
+              )}
             </div>
           </div>
 
@@ -38,7 +62,7 @@ export default function HomePage() {
               FÖRDERFINDER
             </h1>
             <p className="text-white/90 text-xl max-w-3xl mb-8">
-              Beantragen Sie hier Förderungen und Finanzierungen der Investitionsbank Sachsen-Anhalt.<br />
+              Beantragen Sie hier Förderungen und Finanzierungen der Demo Investitionsbank.<br />
               Ihre Vorteile: jederzeit verfügbar, digital und sicher, übersichtlich und transparent
             </p>
             <Link 
@@ -81,10 +105,15 @@ export default function HomePage() {
             <h3 className="text-xl font-bold text-gray-900 mb-4">
               ANTRAG STELLEN
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 mb-4">
               Beantragen Sie Ihre Förderung schnell und sicher online
             </p>
-            <Link 
+            {state.isAnonymous && (
+              <p className="text-sm text-gray-500 mb-6">
+                Starten Sie anonym oder melden Sie sich an
+              </p>
+            )}
+            <Link
               href="/antrag/start"
               className="btn-primary w-full justify-center"
             >
@@ -157,7 +186,7 @@ export default function HomePage() {
                 <span className="text-white font-medium">Investitionsbank</span>
               </div>
               <p className="text-gray-300 text-sm">
-                Sachsen-Anhalt
+                Demo
               </p>
             </div>
             <div>
@@ -171,7 +200,7 @@ export default function HomePage() {
             <div>
               <h4 className="text-white font-semibold mb-4">Kontakt</h4>
               <ul className="space-y-2 text-sm">
-                <li className="text-gray-300">📞 0800 56 007 57</li>
+                <li className="text-gray-300">📞 0800 123 4567</li>
                 <li className="text-gray-300">Montag - Freitag</li>
                 <li className="text-gray-300">8:00 - 18:00 Uhr</li>
               </ul>
@@ -187,7 +216,7 @@ export default function HomePage() {
           </div>
           <div className="border-t border-gray-700 pt-8 text-center">
             <p className="text-gray-400 text-sm">
-              © 2024 Investitionsbank Sachsen-Anhalt. Alle Rechte vorbehalten.
+              © 2024 Demo Investitionsbank. Alle Rechte vorbehalten.
             </p>
           </div>
         </div>

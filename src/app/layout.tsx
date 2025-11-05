@@ -7,9 +7,9 @@ import { AuthProvider } from '@/contexts/AuthContext'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Förderantrag - Vorauswahlverfahren',
-  description: 'Investitionsbank Sachsen-Anhalt - Förderantrag Vorauswahlverfahren',
-  keywords: ['Förderung', 'Antrag', 'Sachsen-Anhalt', 'Weiterbildung'],
+  title: 'Förderantrag - Antragsverfahren',
+  description: 'Demo Investitionsbank - Förderantrag Antragsverfahren',
+  keywords: ['Förderung', 'Antrag', 'Demo', 'Weiterbildung'],
 }
 
 export default function RootLayout({

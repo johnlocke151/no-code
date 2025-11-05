@@ -37,6 +37,7 @@ export interface UserPreferences {
 export interface AuthState {
   user: User | null
   isAuthenticated: boolean
+  isAnonymous: boolean // Nutzer ist im anonymen Modus
   isLoading: boolean
   error: string | null
 }

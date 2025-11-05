@@ -84,7 +84,7 @@ export default function PreAssessmentPage() {
               Vorabprüfung Auswahlverfahren
             </h1>
             <p className="text-lg text-gray-600">
-              Wir prüfen, ob für Ihr Förderprogramm ein Vorauswahlverfahren erforderlich ist.
+              Wir prüfen, ob für Ihr Förderprogramm ein Antragsverfahren erforderlich ist.
             </p>
           </div>
 
@@ -101,7 +101,7 @@ export default function PreAssessmentPage() {
                   </h2>
                   <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
                     Für das Förderprogramm <strong>"{selectedProgram.name}"</strong> 
-                    prüfen wir automatisch, ob ein Vorauswahlverfahren erforderlich ist. 
+                    prüfen wir automatisch, ob ein Antragsverfahren erforderlich ist. 
                     Dies dauert nur wenige Sekunden.
                   </p>
                   <button
@@ -133,17 +133,17 @@ export default function PreAssessmentPage() {
                     <AlertTriangle className="h-8 w-8 text-orange-600" />
                   </div>
                   <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-                    Vorauswahlverfahren erforderlich
+                    Antragsverfahren erforderlich
                   </h2>
                   <div className="text-left max-w-2xl mx-auto">
                     <p className="text-gray-700 mb-4">
                       Für das Förderprogramm <strong>"{selectedProgram.name}"</strong> ist 
-                      ein Vorauswahlverfahren erforderlich.
+                      ein Antragsverfahren erforderlich.
                     </p>
                     
                     <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
                       <h3 className="font-semibold text-orange-900 mb-2">
-                        Was bedeutet das Vorauswahlverfahren?
+                        Was bedeutet das Antragsverfahren?
                       </h3>
                       <ul className="text-sm text-orange-800 space-y-1">
                         <li>• Es findet eine mehrstufige Bewertung Ihres Antrags statt</li>
@@ -158,7 +158,7 @@ export default function PreAssessmentPage() {
                         Nächste Schritte
                       </h3>
                       <p className="text-sm text-blue-800">
-                        Sie werden nun durch das Vorauswahlverfahren geleitet. Bitte füllen Sie 
+                        Sie werden nun durch das Antragsverfahren geleitet. Bitte füllen Sie 
                         alle Formulare sorgfältig aus, da diese für die Bewertung verwendet werden.
                       </p>
                     </div>
@@ -168,7 +168,7 @@ export default function PreAssessmentPage() {
                     onClick={handleContinue}
                     className="btn-primary px-8 py-3 text-lg inline-flex items-center space-x-2"
                   >
-                    <span>Mit Vorauswahlverfahren starten</span>
+                    <span>Mit Antragsverfahren starten</span>
                     <ArrowRight className="h-5 w-5" />
                   </button>
                 </>
@@ -180,10 +180,10 @@ export default function PreAssessmentPage() {
                     <CheckCircle className="h-8 w-8 text-green-600" />
                   </div>
                   <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-                    Kein Vorauswahlverfahren erforderlich
+                    Kein Antragsverfahren erforderlich
                   </h2>
                   <p className="text-gray-600 mb-6">
-                    Für Ihr Förderprogramm ist kein Vorauswahlverfahren erforderlich. 
+                    Für Ihr Förderprogramm ist kein Antragsverfahren erforderlich. 
                     Sie können direkt mit der Antragstellung fortfahren.
                   </p>
                   <button
@@ -210,7 +210,7 @@ export default function PreAssessmentPage() {
                   <strong>Geschätzte Dauer:</strong> {selectedProgram.processingTime}
                 </p>
                 <p className="text-sm text-gray-600">
-                  Die Bearbeitungszeit kann bei Vorauswahlverfahren etwas länger sein, 
+                  Die Bearbeitungszeit kann bei Antragsverfahren etwas länger sein, 
                   da eine detaillierte Prüfung stattfindet.
                 </p>
               </div>

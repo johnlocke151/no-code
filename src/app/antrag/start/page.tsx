@@ -163,7 +163,7 @@ export default function ApplicationStartPage() {
                     {
                       step: 1,
                       title: 'Vorabprüfung',
-                      description: 'Prüfung, ob ein Vorauswahlverfahren erforderlich ist',
+                      description: 'Prüfung der Antragsvoraussetzungen',
                       time: '2 Min.'
                     },
                     {
@@ -306,10 +306,10 @@ export default function ApplicationStartPage() {
                     📞 0391 56789-123
                   </a>
                   <a 
-                    href="mailto:support@ib-sachsen-anhalt.de"
+                    href="mailto:support@demo-investitionsbank.de"
                     className="block text-sm text-blue-600 hover:text-blue-800"
                   >
-                    ✉️ support@ib-sachsen-anhalt.de
+                    ✉️ support@demo-investitionsbank.de
                   </a>
                 </div>
               </div>

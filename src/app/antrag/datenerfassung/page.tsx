@@ -3,10 +3,11 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Save, CheckCircle, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, Save, CheckCircle, AlertTriangle, UserPlus, X } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useApplication, useApplicationActions } from '@/contexts/ApplicationContext'
+import { useAuth, useAuthActions } from '@/contexts/AuthContext'
 import { partialApplicationDataSchema } from '@/lib/validation/partialSchemas'
 import { FormField, Input, Select, Textarea, Checkbox, FormSection } from '@/components/ui/FormField'
 import { StepNavigation } from '@/components/ui/ProgressIndicator'
@@ -16,9 +17,12 @@ export default function DataCollectionPage() {
   const router = useRouter()
   const { state } = useApplication()
   const { nextStep, previousStep, updateApplicationData } = useApplicationActions()
-  
+  const { state: authState } = useAuth()
+  const { register: registerUser } = useAuthActions()
+
   const [isLoading, setIsLoading] = useState(false)
   const [autoSaveStatus, setAutoSaveStatus] = useState<'saved' | 'saving' | 'error' | null>(null)
+  const [showRegistrationBanner, setShowRegistrationBanner] = useState(true)
 
   const {
     register,
@@ -28,13 +32,19 @@ export default function DataCollectionPage() {
     formState: { errors, isDirty },
   } = useForm<Partial<ApplicationData>>({
     resolver: zodResolver(partialApplicationDataSchema),
-    defaultValues: state.currentApplication || {},
+    defaultValues: {
+      ...state.currentApplication,
+      subsidyFraudAcknowledged: state.currentApplication?.subsidyFraudAcknowledged || false,
+      productDetailsAcknowledged: state.currentApplication?.productDetailsAcknowledged || false,
+      applicantDeclaration: state.currentApplication?.applicantDeclaration || false,
+    },
   })
 
   // Auto-save functionality
   const watchedValues = watch()
   useEffect(() => {
     if (isDirty && state.currentApplication?.id) {
+      console.log('Auto-saving data:', watchedValues)
       setAutoSaveStatus('saving')
       const timer = setTimeout(() => {
         updateApplicationData(watchedValues)
@@ -70,102 +80,194 @@ export default function DataCollectionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="border-b bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      {/* Modern Header */}
+      <header className="bg-white/80 backdrop-blur-lg border-b border-slate-200/60 shadow-sm sticky top-0 z-50">
+        <div className="container mx-auto px-6 py-5">
           <div className="flex items-center justify-between">
-            <Link 
+            <Link
               href="/antrag/vorabpruefung"
-              className="flex items-center space-x-2 text-gray-600 hover:text-gray-900"
+              className="group flex items-center space-x-3 text-slate-600 hover:text-primary transition-all duration-200"
             >
-              <ArrowLeft className="h-5 w-5" />
-              <span>Zurück</span>
+              <div className="p-1 rounded-lg bg-slate-100 group-hover:bg-primary/10 transition-colors">
+                <ArrowLeft className="h-4 w-4" />
+              </div>
+              <span className="font-medium">Zurück</span>
             </Link>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-6">
               {autoSaveStatus && (
-                <div className="flex items-center space-x-2 text-sm">
+                <div className="flex items-center space-x-2 text-sm bg-slate-50 px-3 py-1.5 rounded-full">
                   {autoSaveStatus === 'saving' && (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600"></div>
-                      <span className="text-gray-600">Speichert...</span>
+                      <div className="animate-spin rounded-full h-3.5 w-3.5 border-2 border-primary border-t-transparent"></div>
+                      <span className="text-slate-600 font-medium">Speichert...</span>
                     </>
                   )}
                   {autoSaveStatus === 'saved' && (
                     <>
-                      <CheckCircle className="h-4 w-4 text-green-600" />
-                      <span className="text-green-600">Gespeichert</span>
+                      <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
+                      <span className="text-emerald-600 font-medium">Gespeichert</span>
                     </>
                   )}
                   {autoSaveStatus === 'error' && (
                     <>
-                      <AlertTriangle className="h-4 w-4 text-red-600" />
-                      <span className="text-red-600">Fehler beim Speichern</span>
+                      <AlertTriangle className="h-3.5 w-3.5 text-red-500" />
+                      <span className="text-red-600 font-medium">Fehler beim Speichern</span>
                     </>
                   )}
                 </div>
               )}
-              <div className="text-sm text-gray-600">
-                Schritt 2 von 5: Datenerfassung
+              <div className="text-sm">
+                <div className="text-slate-500 text-xs uppercase tracking-wide font-semibold">Schritt 2 von 5</div>
+                <div className="text-slate-900 font-semibold">Datenerfassung</div>
               </div>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Progress Bar */}
-      <div className="bg-white border-b">
-        <div className="container mx-auto px-4 py-3">
-          <div className="flex items-center justify-between text-sm text-gray-500 mb-2">
-            <span>Fortschritt</span>
-            <span>40%</span>
+      {/* Modern Progress Bar */}
+      <div className="bg-white border-b border-slate-100">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between text-sm mb-3">
+            <span className="text-slate-600 font-medium">Fortschritt</span>
+            <span className="text-primary font-semibold">40% abgeschlossen</span>
           </div>
-          <div className="progress-bar">
-            <div className="progress-bar-fill" style={{ width: '40%' }}></div>
+          <div className="relative">
+            <div className="progress-bar h-3 bg-slate-100">
+              <div className="progress-bar-fill bg-gradient-to-r from-primary to-accent shadow-sm" style={{ width: '40%' }}></div>
+            </div>
+            <div className="absolute -top-1 left-0 w-full flex justify-between">
+              <div className="w-2 h-2 rounded-full bg-primary shadow-sm"></div>
+              <div className="w-2 h-2 rounded-full bg-primary shadow-sm"></div>
+              <div className="w-2 h-2 rounded-full bg-slate-300"></div>
+              <div className="w-2 h-2 rounded-full bg-slate-300"></div>
+              <div className="w-2 h-2 rounded-full bg-slate-300"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <main className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          {/* Page Header */}
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">
-              Erfassung der Vorauswahldaten
+      <main className="container mx-auto px-6 py-12">
+        <div className="max-w-5xl mx-auto">
+          {/* Anonymous User Banner */}
+          {authState.isAnonymous && showRegistrationBanner && (
+            <div className="mb-8 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-2xl p-6 shadow-lg">
+              <div className="flex items-start justify-between">
+                <div className="flex items-start space-x-4 flex-1">
+                  <div className="flex-shrink-0 mt-1">
+                    <div className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
+                      <UserPlus className="h-6 w-6 text-white" />
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-bold text-blue-900 mb-2">
+                      Sichern Sie Ihre Daten – Jetzt registrieren!
+                    </h3>
+                    <p className="text-blue-800 mb-4">
+                      Sie befinden sich im <strong>anonymen Modus</strong>. Ihre Daten werden nur lokal im Browser gespeichert.
+                      Erstellen Sie ein kostenloses Konto, um:
+                    </p>
+                    <ul className="text-blue-800 space-y-1 mb-4">
+                      <li className="flex items-center space-x-2">
+                        <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0" />
+                        <span>Ihre Anträge sicher zu speichern und von überall darauf zuzugreifen</span>
+                      </li>
+                      <li className="flex items-center space-x-2">
+                        <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0" />
+                        <span>Den Status Ihrer Anträge zu verfolgen</span>
+                      </li>
+                      <li className="flex items-center space-x-2">
+                        <CheckCircle className="h-4 w-4 text-blue-600 flex-shrink-0" />
+                        <span>Benachrichtigungen über Änderungen zu erhalten</span>
+                      </li>
+                    </ul>
+                    <div className="flex space-x-3">
+                      <Link
+                        href="/portal"
+                        className="btn-primary"
+                      >
+                        Jetzt registrieren
+                      </Link>
+                      <button
+                        onClick={() => setShowRegistrationBanner(false)}
+                        className="btn-outline"
+                      >
+                        Später
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowRegistrationBanner(false)}
+                  className="ml-4 p-1 hover:bg-blue-100 rounded-lg transition-colors"
+                >
+                  <X className="h-5 w-5 text-blue-600" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Modern Page Header */}
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <div className="w-2 h-2 bg-primary rounded-full mr-2"></div>
+              Schritt 2: Datenerfassung
+            </div>
+            <h1 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+              Erfassung der
+              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"> Antragsdaten</span>
             </h1>
-            <p className="text-lg text-gray-600">
-              Bitte füllen Sie alle Abschnitte sorgfältig aus. Ihre Daten werden automatisch gespeichert.
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+              Bitte füllen Sie alle Abschnitte sorgfältig aus. Ihre Daten werden automatisch gespeichert
+              und können jederzeit bearbeitet werden.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-12">
             {/* Section 1: Belehrung Subventionsbetrug */}
             <FormSection
               title="1. Belehrung Subventionsbetrug"
               description="Bitte lesen Sie die folgende Belehrung aufmerksam durch und bestätigen Sie diese."
             >
-              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
-                <h4 className="font-semibold text-yellow-900 mb-2">
-                  Wichtiger Hinweis zu Subventionsbetrug
-                </h4>
-                <p className="text-sm text-yellow-800 mb-4">
-                  Nach § 264 des Strafgesetzbuches wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft, 
-                  wer Subventionen dadurch erschleicht, dass er
-                </p>
-                <ul className="text-sm text-yellow-800 space-y-1 mb-4">
-                  <li>1. über subventionserhebliche Tatsachen unrichtige oder unvollständige Angaben macht,</li>
-                  <li>2. die Verwendung einer Subvention entgegen dem Subventionszweck verändert.</li>
-                </ul>
-                <p className="text-sm text-yellow-800">
-                  Als Subvention gelten auch Steuervorteile, die als Investitionshilfen gewährt werden.
-                </p>
+              <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-6 mb-6 shadow-sm">
+                <div className="flex items-start space-x-3">
+                  <div className="flex-shrink-0">
+                    <AlertTriangle className="h-6 w-6 text-amber-600 mt-1" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-amber-900 mb-3 text-lg">
+                      Wichtiger Hinweis zu Subventionsbetrug
+                    </h4>
+                    <p className="text-amber-800 mb-4 leading-relaxed">
+                      Nach § 264 des Strafgesetzbuches wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft,
+                      wer Subventionen dadurch erschleicht, dass er:
+                    </p>
+                    <ul className="text-amber-800 space-y-2 mb-4 ml-4">
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-amber-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        über subventionserhebliche Tatsachen unrichtige oder unvollständige Angaben macht,
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-amber-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        die Verwendung einer Subvention entgegen dem Subventionszweck verändert.
+                      </li>
+                    </ul>
+                    <p className="text-amber-800 font-medium">
+                      Als Subvention gelten auch Steuervorteile, die als Investitionshilfen gewährt werden.
+                    </p>
+                  </div>
+                </div>
               </div>
               
               <Checkbox
-                {...register('subsidyFraudAcknowledged', { 
-                  required: 'Bestätigung ist erforderlich',
-                  setValueAs: (value) => value === true || value === 'on'
+                {...register('subsidyFraudAcknowledged', {
+                  required: 'Bestätigung ist erforderlich'
                 })}
+                checked={watch('subsidyFraudAcknowledged')}
+                onChange={(e) => {
+                  setValue('subsidyFraudAcknowledged', e.target.checked, { shouldDirty: true, shouldValidate: true })
+                }}
                 label="Ich habe die Belehrung über Subventionsbetrug zur Kenntnis genommen und bestätige, dass alle meine Angaben der Wahrheit entsprechen."
                 error={!!errors.subsidyFraudAcknowledged}
               />
@@ -179,23 +281,47 @@ export default function DataCollectionPage() {
               title="2. Produktdetails"
               description="Bestätigung der Programmdetails und Förderbedingungen."
             >
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
-                <h4 className="font-semibold text-blue-900 mb-2">
-                  Förderprogramm: {state.selectedProgram.name}
-                </h4>
-                <div className="text-sm text-blue-800 space-y-1">
-                  <p><strong>Anbieter:</strong> {state.selectedProgram.provider}</p>
-                  <p><strong>Förderart:</strong> {state.selectedProgram.type}</p>
-                  <p><strong>Fördersumme:</strong> {state.selectedProgram.amount.min.toLocaleString()} - {state.selectedProgram.amount.max.toLocaleString()} €</p>
-                  <p><strong>Bearbeitungszeit:</strong> {state.selectedProgram.processingTime}</p>
+              <div className="bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200 rounded-2xl p-6 mb-6 shadow-sm">
+                <div className="flex items-start space-x-3">
+                  <div className="flex-shrink-0">
+                    <CheckCircle className="h-6 w-6 text-blue-600 mt-1" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-blue-900 mb-4 text-lg">
+                      Förderprogramm: {state.selectedProgram.name}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                      <div className="flex items-center space-x-2">
+                        <span className="font-semibold text-blue-900">Anbieter:</span>
+                        <span className="text-blue-800">{state.selectedProgram.provider}</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="font-semibold text-blue-900">Förderart:</span>
+                        <span className="text-blue-800">{state.selectedProgram.type}</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="font-semibold text-blue-900">Fördersumme:</span>
+                        <span className="text-blue-800 font-bold">
+                          {state.selectedProgram.amount.min.toLocaleString()} - {state.selectedProgram.amount.max.toLocaleString()} €
+                        </span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="font-semibold text-blue-900">Bearbeitungszeit:</span>
+                        <span className="text-blue-800">{state.selectedProgram.processingTime}</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               
               <Checkbox
-                {...register('productDetailsAcknowledged', { 
-                  required: 'Bestätigung ist erforderlich',
-                  setValueAs: (value) => value === true || value === 'on'
+                {...register('productDetailsAcknowledged', {
+                  required: 'Bestätigung ist erforderlich'
                 })}
+                checked={watch('productDetailsAcknowledged')}
+                onChange={(e) => {
+                  setValue('productDetailsAcknowledged', e.target.checked, { shouldDirty: true, shouldValidate: true })
+                }}
                 label="Ich bestätige, dass ich die Produktdetails und Förderbedingungen zur Kenntnis genommen habe und mit diesen einverstanden bin."
                 error={!!errors.productDetailsAcknowledged}
               />
@@ -209,7 +335,7 @@ export default function DataCollectionPage() {
               title="3. Persönliche Daten"
               description="Ihre persönlichen Angaben für die Antragsbearbeitung."
             >
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <FormField label="Anrede" required error={errors.personalData?.salutation?.message}>
                   <Select
                     {...register('personalData.salutation')}
@@ -232,7 +358,7 @@ export default function DataCollectionPage() {
                 </FormField>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Vorname" required error={errors.personalData?.firstName?.message}>
                   <Input
                     {...register('personalData.firstName')}
@@ -250,8 +376,12 @@ export default function DataCollectionPage() {
                 </FormField>
               </div>
 
-              <h4 className="font-semibold text-gray-900 mt-6 mb-4">Adresse</h4>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="flex items-center mt-8 mb-6">
+                <div className="flex-1 border-t border-slate-200"></div>
+                <h4 className="px-4 font-bold text-slate-900 bg-slate-50 rounded-full py-2 text-sm uppercase tracking-wide">Adresse</h4>
+                <div className="flex-1 border-t border-slate-200"></div>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                 <div className="md:col-span-3">
                   <FormField label="Straße" required error={errors.personalData?.address?.street?.message}>
                     <Input
@@ -270,11 +400,11 @@ export default function DataCollectionPage() {
                 </FormField>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <FormField label="PLZ" required error={errors.personalData?.address?.postalCode?.message}>
                   <Input
                     {...register('personalData.address.postalCode')}
-                    placeholder="39104"
+                    placeholder="12345"
                     error={!!errors.personalData?.address?.postalCode}
                   />
                 </FormField>
@@ -282,7 +412,7 @@ export default function DataCollectionPage() {
                 <FormField label="Ort" required error={errors.personalData?.address?.city?.message}>
                   <Input
                     {...register('personalData.address.city')}
-                    placeholder="Magdeburg"
+                    placeholder="Demo Stadt"
                     error={!!errors.personalData?.address?.city}
                   />
                 </FormField>
@@ -304,13 +434,17 @@ export default function DataCollectionPage() {
               <FormField label="Landkreis" required error={errors.personalData?.address?.district?.message}>
                 <Input
                   {...register('personalData.address.district')}
-                  placeholder="Magdeburg"
+                  placeholder="Demo Stadt"
                   error={!!errors.personalData?.address?.district}
                 />
               </FormField>
 
-              <h4 className="font-semibold text-gray-900 mt-6 mb-4">Ausweisdokument</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-center mt-8 mb-6">
+                <div className="flex-1 border-t border-slate-200"></div>
+                <h4 className="px-4 font-bold text-slate-900 bg-slate-50 rounded-full py-2 text-sm uppercase tracking-wide">Ausweisdokument</h4>
+                <div className="flex-1 border-t border-slate-200"></div>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Staatsangehörigkeit" required error={errors.personalData?.identityDocument?.nationality?.message}>
                   <Input
                     {...register('personalData.identityDocument.nationality')}
@@ -333,7 +467,7 @@ export default function DataCollectionPage() {
                 </FormField>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Dokumentnummer" required error={errors.personalData?.identityDocument?.documentNumber?.message}>
                   <Input
                     {...register('personalData.identityDocument.documentNumber')}
@@ -345,13 +479,13 @@ export default function DataCollectionPage() {
                 <FormField label="Ausstellende Behörde" required error={errors.personalData?.identityDocument?.issuingAuthority?.message}>
                   <Input
                     {...register('personalData.identityDocument.issuingAuthority')}
-                    placeholder="Stadt Magdeburg"
+                    placeholder="Stadt Demo Stadt"
                     error={!!errors.personalData?.identityDocument?.issuingAuthority}
                   />
                 </FormField>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Ausstellungsdatum" required error={errors.personalData?.identityDocument?.issueDate?.message}>
                   <Input
                     type="date"
@@ -369,8 +503,12 @@ export default function DataCollectionPage() {
                 </FormField>
               </div>
 
-              <h4 className="font-semibold text-gray-900 mt-6 mb-4">Kontaktdaten</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-center mt-8 mb-6">
+                <div className="flex-1 border-t border-slate-200"></div>
+                <h4 className="px-4 font-bold text-slate-900 bg-slate-50 rounded-full py-2 text-sm uppercase tracking-wide">Kontaktdaten</h4>
+                <div className="flex-1 border-t border-slate-200"></div>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="E-Mail" required error={errors.personalData?.contact?.email?.message}>
                   <Input
                     type="email"
@@ -384,7 +522,7 @@ export default function DataCollectionPage() {
                   <Input
                     type="tel"
                     {...register('personalData.contact.phone')}
-                    placeholder="0391 1234567"
+                    placeholder="0800 1234567"
                     error={!!errors.personalData?.contact?.phone}
                   />
                 </FormField>
@@ -490,7 +628,7 @@ export default function DataCollectionPage() {
               </FormField>
 
               <h4 className="font-semibold text-gray-900 mt-6 mb-4">Anmeldezeitraum</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Anmeldung von" required error={errors.project?.registrationPeriod?.startDate?.message}>
                   <Input
                     type="date"
@@ -509,7 +647,7 @@ export default function DataCollectionPage() {
               </div>
 
               <h4 className="font-semibold text-gray-900 mt-6 mb-4">Durchführungszeitraum</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Beginn" required error={errors.project?.implementationPeriod?.startDate?.message}>
                   <Input
                     type="date"
@@ -561,7 +699,7 @@ export default function DataCollectionPage() {
               description="Detaillierte Aufstellung der Kosten und Finanzierung Ihres Vorhabens."
             >
               <h4 className="font-semibold text-gray-900 mb-4">Ausgaben</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Teilnahmegebühr (€)" required error={errors.financialPlan?.expenses?.participationFee?.message}>
                   <Input
                     type="number"
@@ -625,7 +763,7 @@ export default function DataCollectionPage() {
               </div>
 
               <h4 className="font-semibold text-gray-900 mt-6 mb-4">Finanzierung</h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField label="Eigenmittel (€)" required error={errors.financialPlan?.financing?.ownContribution?.message}>
                   <Input
                     type="number"
@@ -711,7 +849,7 @@ export default function DataCollectionPage() {
                   </div>
                 </FormField>
 
-                {(watch('financialPlan.hasOtherFunding') === true || watch('financialPlan.hasOtherFunding') === 'true') && (
+                {watch('financialPlan.hasOtherFunding') === 'true' && (
                   <FormField 
                     label="Details zu anderen Förderungen" 
                     required 
@@ -743,10 +881,13 @@ export default function DataCollectionPage() {
               </div>
               
               <Checkbox
-                {...register('applicantDeclaration', { 
-                  required: 'Bestätigung ist erforderlich',
-                  setValueAs: (value) => value === true || value === 'on'
+                {...register('applicantDeclaration', {
+                  required: 'Bestätigung ist erforderlich'
                 })}
+                checked={watch('applicantDeclaration')}
+                onChange={(e) => {
+                  setValue('applicantDeclaration', e.target.checked, { shouldDirty: true, shouldValidate: true })
+                }}
                 label="Ich bestätige, dass alle meine Angaben vollständig und wahrheitsgemäß sind und erkläre mich mit der Verarbeitung meiner Daten zum Zweck der Antragsbearbeitung einverstanden."
                 error={!!errors.applicantDeclaration}
               />
