@@ -349,11 +349,11 @@ export default function SubmissionPage() {
                     <div className="space-y-1">
                       <div className="flex justify-between">
                         <span className="text-gray-600">Gesamtkosten:</span>
-                        <span className="font-medium">{state.currentApplication.financialPlan?.expenses?.total?.toLocaleString()} €</span>
+                        <span className="font-medium">{state.currentApplication.financialPlan?.expenses?.total?.toLocaleString("de-DE")} €</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Beantragte Förderung:</span>
-                        <span className="font-medium text-green-600">{state.currentApplication.financialPlan?.financing?.requestedGrant?.toLocaleString()} €</span>
+                        <span className="font-medium text-green-600">{state.currentApplication.financialPlan?.financing?.requestedGrant?.toLocaleString("de-DE")} €</span>
                       </div>
                     </div>
                   ) : (

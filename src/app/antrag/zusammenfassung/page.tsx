@@ -5,14 +5,20 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Edit, ChevronDown, ChevronRight, CheckCircle, AlertTriangle } from 'lucide-react'
 import { useApplication, useApplicationActions } from '@/contexts/ApplicationContext'
+import { useAuth } from '@/contexts/AuthContext'
+import { getUserPermissions } from '@/types/user'
 import { StepNavigation } from '@/components/ui/ProgressIndicator'
+import { VerificationBanner } from '@/components/ui/VerificationBanner'
+import { VerificationModal } from '@/components/ui/VerificationModal'
 
 export default function SummaryPage() {
   const router = useRouter()
   const { state } = useApplication()
   const { nextStep, previousStep } = useApplicationActions()
-  
+  const { state: authState } = useAuth()
+
   const [isLoading, setIsLoading] = useState(false)
+  const [showVerificationModal, setShowVerificationModal] = useState(false)
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
     fraud: true,
     product: true,
@@ -29,6 +35,15 @@ export default function SummaryPage() {
   }
 
   const handleNext = () => {
+    // Check if user is verified before allowing document upload
+    if (authState.user) {
+      const permissions = getUserPermissions(authState.user.verificationStatus)
+      if (!permissions.canUploadDocuments) {
+        setShowVerificationModal(true)
+        return
+      }
+    }
+
     setIsLoading(true)
     try {
       nextStep()
@@ -114,10 +129,15 @@ export default function SummaryPage() {
               Zusammenfassung Ihres Antrags
             </h1>
             <p className="text-lg text-gray-600">
-              Überprüfen Sie alle Ihre Angaben sorgfältig. Sie können jeden Abschnitt bearbeiten, 
+              Überprüfen Sie alle Ihre Angaben sorgfältig. Sie können jeden Abschnitt bearbeiten,
               bevor Sie mit dem Upload der Dokumente fortfahren.
             </p>
           </div>
+
+          {/* Verification Banner */}
+          {authState.user && !authState.isAnonymous && (
+            <VerificationBanner programId={state.selectedProgram?.id} />
+          )}
 
           {/* Program Summary */}
           <div className="bg-white rounded-lg shadow-sm border p-6 mb-6">
@@ -131,7 +151,7 @@ export default function SummaryPage() {
                 <div className="flex items-center space-x-4 text-sm text-gray-500 mt-2">
                   <span>{program.type}</span>
                   <span>•</span>
-                  <span>{program.amount.min.toLocaleString()} - {program.amount.max.toLocaleString()} €</span>
+                  <span>{program.amount.min.toLocaleString("de-DE")} - {program.amount.max.toLocaleString("de-DE")} €</span>
                 </div>
               </div>
             </div>
@@ -337,7 +357,7 @@ export default function SummaryPage() {
                     </div>
                     <div>
                       <span className="font-medium text-gray-700">Monatl. Bruttoeinkommen:</span>
-                      <span className="ml-2 text-gray-900">{application.qualification.monthlyGrossIncome?.toLocaleString()} €</span>
+                      <span className="ml-2 text-gray-900">{application.qualification.monthlyGrossIncome?.toLocaleString("de-DE")} €</span>
                     </div>
                     {application.qualification.employmentStatus && (
                       <div className="md:col-span-2">
@@ -439,11 +459,11 @@ export default function SummaryPage() {
                       <h4 className="font-medium text-gray-700 mb-2">Ausgaben</h4>
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <span>Teilnahmegebühr:</span>
-                        <span className="text-right">{application.financialPlan.expenses.participationFee?.toLocaleString()} €</span>
+                        <span className="text-right">{application.financialPlan.expenses.participationFee?.toLocaleString("de-DE")} €</span>
                         <span>Fahrtkosten:</span>
-                        <span className="text-right">{application.financialPlan.expenses.travelCosts?.toLocaleString()} €</span>
+                        <span className="text-right">{application.financialPlan.expenses.travelCosts?.toLocaleString("de-DE")} €</span>
                         <span className="font-semibold border-t pt-1">Gesamt:</span>
-                        <span className="text-right font-semibold border-t pt-1">{application.financialPlan.expenses.total?.toLocaleString()} €</span>
+                        <span className="text-right font-semibold border-t pt-1">{application.financialPlan.expenses.total?.toLocaleString("de-DE")} €</span>
                       </div>
                     </div>
                   )}
@@ -452,11 +472,11 @@ export default function SummaryPage() {
                       <h4 className="font-medium text-gray-700 mb-2">Finanzierung</h4>
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <span>Eigenmittel:</span>
-                        <span className="text-right">{application.financialPlan.financing.ownContribution?.toLocaleString()} €</span>
+                        <span className="text-right">{application.financialPlan.financing.ownContribution?.toLocaleString("de-DE")} €</span>
                         <span>Beantragte Förderung:</span>
-                        <span className="text-right">{application.financialPlan.financing.requestedGrant?.toLocaleString()} €</span>
+                        <span className="text-right">{application.financialPlan.financing.requestedGrant?.toLocaleString("de-DE")} €</span>
                         <span className="font-semibold border-t pt-1">Gesamt:</span>
-                        <span className="text-right font-semibold border-t pt-1">{application.financialPlan.financing.total?.toLocaleString()} €</span>
+                        <span className="text-right font-semibold border-t pt-1">{application.financialPlan.financing.total?.toLocaleString("de-DE")} €</span>
                       </div>
                     </div>
                   )}
@@ -520,6 +540,14 @@ export default function SummaryPage() {
           </div>
         </div>
       </main>
+
+      {/* Verification Modal */}
+      <VerificationModal
+        isOpen={showVerificationModal}
+        onClose={() => setShowVerificationModal(false)}
+        action="upload"
+        programId={state.selectedProgram?.id}
+      />
     </div>
   )
 }

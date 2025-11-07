@@ -133,7 +133,7 @@ Das Programm richtet sich insbesondere an Personen, die sich durch eine Weiterbi
                   </span>
                   <span className="flex items-center space-x-1">
                     <Euro className="h-4 w-4" />
-                    <span>{program.amount.min.toLocaleString()} - {program.amount.max.toLocaleString()} €</span>
+                    <span>{program.amount.min.toLocaleString("de-DE")} - {program.amount.max.toLocaleString("de-DE")} €</span>
                   </span>
                   <span className="flex items-center space-x-1">
                     <Clock className="h-4 w-4" />
@@ -238,11 +238,11 @@ Das Programm richtet sich insbesondere an Personen, die sich durch eine Weiterbi
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2">Mindestbetrag</h3>
-                  <p className="text-gray-700">{program.fundingDetails.minAmount.toLocaleString()} €</p>
+                  <p className="text-gray-700">{program.fundingDetails.minAmount.toLocaleString("de-DE")} €</p>
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-2">Höchstbetrag</h3>
-                  <p className="text-gray-700">{program.fundingDetails.maxAmount.toLocaleString()} €</p>
+                  <p className="text-gray-700">{program.fundingDetails.maxAmount.toLocaleString("de-DE")} €</p>
                 </div>
               </div>
               <div className="mt-4 p-4 bg-blue-50 rounded-lg">

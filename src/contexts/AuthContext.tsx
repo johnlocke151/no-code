@@ -224,6 +224,9 @@ export function useAuthActions() {
           isRegistered: true,
           registrationDate: new Date().toISOString(),
           lastLogin: new Date().toISOString(),
+          verificationStatus: 'verified', // Existing users are verified
+          registrationType: 'simple',
+          bundIdVerified: false,
           profile: {
             salutation: 'HERR',
             preferences: {
@@ -254,11 +257,11 @@ export function useAuthActions() {
       phone?: string
     }) => {
       dispatch({ type: 'SET_LOADING', payload: true })
-      
+
       try {
         // Simulate API call
         await new Promise(resolve => setTimeout(resolve, 1500))
-        
+
         const user: User = {
           id: `user_${Date.now()}`,
           email: userData.email,
@@ -267,6 +270,9 @@ export function useAuthActions() {
           isRegistered: true,
           registrationDate: new Date().toISOString(),
           lastLogin: new Date().toISOString(),
+          verificationStatus: 'unverified', // New registrations start as unverified
+          registrationType: 'simple',
+          bundIdVerified: false,
           profile: {
             salutation: userData.salutation,
             phone: userData.phone,
@@ -349,6 +355,9 @@ export function useAuthActions() {
           isRegistered: true,
           registrationDate: new Date().toISOString(),
           lastLogin: new Date().toISOString(),
+          verificationStatus: 'unverified', // Converted anonymous users start as unverified
+          registrationType: 'simple',
+          bundIdVerified: false,
           profile: {
             salutation: userData.salutation,
             phone: userData.phone,

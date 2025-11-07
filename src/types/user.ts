@@ -1,3 +1,7 @@
+// User verification states
+export type VerificationStatus = 'anonymous' | 'unverified' | 'verified'
+export type RegistrationType = 'anonymous' | 'simple' | 'bundid'
+
 // User and authentication types
 export interface User {
   id: string
@@ -8,6 +12,10 @@ export interface User {
   registrationDate?: string
   lastLogin?: string
   profile: UserProfile
+  verificationStatus: VerificationStatus
+  registrationType: RegistrationType
+  bundIdVerified?: boolean
+  bundIdVerifiedAt?: string
 }
 
 export interface UserProfile {
@@ -112,8 +120,47 @@ export interface ReviewCriteria {
   notes?: string
 }
 
-export type ReviewRecommendation = 
+export type ReviewRecommendation =
   | 'APPROVE'
   | 'REJECT'
   | 'REQUEST_ADDITIONAL_DOCS'
   | 'NEEDS_SECOND_REVIEW'
+
+// User permissions based on verification status
+export interface UserPermissions {
+  canViewForm: boolean
+  canFillForm: boolean
+  canSaveDrafts: boolean
+  canUploadDocuments: boolean
+  canSubmitApplication: boolean
+}
+
+// Helper function to get permissions based on verification status
+export function getUserPermissions(status: VerificationStatus): UserPermissions {
+  switch (status) {
+    case 'anonymous':
+      return {
+        canViewForm: true,
+        canFillForm: true,
+        canSaveDrafts: false,
+        canUploadDocuments: false,
+        canSubmitApplication: false,
+      }
+    case 'unverified':
+      return {
+        canViewForm: true,
+        canFillForm: true,
+        canSaveDrafts: true,
+        canUploadDocuments: false,
+        canSubmitApplication: false,
+      }
+    case 'verified':
+      return {
+        canViewForm: true,
+        canFillForm: true,
+        canSaveDrafts: true,
+        canUploadDocuments: true,
+        canSubmitApplication: true,
+      }
+  }
+}

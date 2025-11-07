@@ -11,6 +11,7 @@ import { useAuth, useAuthActions } from '@/contexts/AuthContext'
 import { partialApplicationDataSchema } from '@/lib/validation/partialSchemas'
 import { FormField, Input, Select, Textarea, Checkbox, FormSection } from '@/components/ui/FormField'
 import { StepNavigation } from '@/components/ui/ProgressIndicator'
+import { VerificationBanner } from '@/components/ui/VerificationBanner'
 import { ApplicationData } from '@/types/application'
 
 export default function DataCollectionPage() {
@@ -208,6 +209,11 @@ export default function DataCollectionPage() {
             </div>
           )}
 
+          {/* Verification Banner for unverified users */}
+          {authState.user && !authState.isAnonymous && (
+            <VerificationBanner programId={state.selectedProgram?.id} />
+          )}
+
           {/* Modern Page Header */}
           <div className="text-center mb-12">
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
@@ -302,7 +308,7 @@ export default function DataCollectionPage() {
                       <div className="flex items-center space-x-2">
                         <span className="font-semibold text-blue-900">Fördersumme:</span>
                         <span className="text-blue-800 font-bold">
-                          {state.selectedProgram.amount.min.toLocaleString()} - {state.selectedProgram.amount.max.toLocaleString()} €
+                          {state.selectedProgram.amount.min.toLocaleString("de-DE")} - {state.selectedProgram.amount.max.toLocaleString("de-DE")} €
                         </span>
                       </div>
                       <div className="flex items-center space-x-2">

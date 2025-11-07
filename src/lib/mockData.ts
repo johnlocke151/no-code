@@ -7,12 +7,12 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     id: 'demo-weiterbildung',
     name: 'Demo WEITERBILDUNG',
     description: 'Förderung der beruflichen Weiterbildung für Privatpersonen, Freiberufler und kleine Unternehmen zur Stärkung der beruflichen Qualifikation und Anpassung an neue Technologien.',
-    shortDescription: 'Berufliche Weiterbildungsförderung für Privatpersonen und Freiberufler',
+    shortDescription: 'Berufliche Weiterbildungsförderung für Privatpersonen, Freiberufler und Unternehmen',
     provider: 'Demo Investitionsbank',
     category: 'WEITERBILDUNG',
     type: 'ZUSCHUSS',
-    targetAudience: ['PRIVATPERSON', 'FREIBERUFLER'],
-    industry: ['PRIVATPERSON', 'DIENSTLEISTUNGEN'],
+    targetAudience: ['PRIVATPERSON', 'FREIBERUFLER', 'UNTERNEHMEN'],
+    industry: ['PRIVATPERSON', 'DIENSTLEISTUNGEN', 'HANDWERK', 'TECHNOLOGIE'],
     purpose: ['AUSBILDUNG_WEITERBILDUNG'],
     amount: {
       min: 500,
@@ -39,7 +39,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'weiterbildung@demo-investitionsbank.de',
       phone: '0800 123 4567'
     },
-    detailsUrl: '/programme/demo-weiterbildung',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -78,7 +78,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'info@exist.de',
       phone: '030 67055-777'
     },
-    detailsUrl: '/programme/exist-gruenderstipendium',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -117,7 +117,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'digital-jetzt@vditz.de',
       phone: '030 818777-0'
     },
-    detailsUrl: '/programme/digital-jetzt',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -156,7 +156,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'zim@aif.de',
       phone: '030 201610-0'
     },
-    detailsUrl: '/programme/zim-kooperationsprojekte',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -195,7 +195,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'gruender@kfw.de',
       phone: '0800 539-9001'
     },
-    detailsUrl: '/programme/kfw-gruenderkredit',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -234,7 +234,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'service@arbeitsagentur.de',
       phone: '0800 4555500'
     },
-    detailsUrl: '/programme/avgs-gruendungsfoerderung',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -273,7 +273,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'go-digital@rkw.de',
       phone: '06196 495-3000'
     },
-    detailsUrl: '/programme/go-digital',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -312,7 +312,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'info@bb-lsa.de',
       phone: '0800 456 7890'
     },
-    detailsUrl: '/programme/buergschaftsbank-garantie',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -351,7 +351,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'innovation@demo-investitionsbank.de',
       phone: '0800 123 4568'
     },
-    detailsUrl: '/programme/innovation-voucher',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   },
   {
@@ -362,8 +362,8 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
     provider: 'Bundesministerium für Bildung und Forschung',
     category: 'WEITERBILDUNG',
     type: 'ZUSCHUSS',
-    targetAudience: ['PRIVATPERSON', 'FREIBERUFLER'],
-    industry: ['HANDWERK', 'DIENSTLEISTUNGEN'],
+    targetAudience: ['PRIVATPERSON', 'FREIBERUFLER', 'UNTERNEHMEN'],
+    industry: ['HANDWERK', 'DIENSTLEISTUNGEN', 'HERSTELLUNG'],
     purpose: ['AUSBILDUNG_WEITERBILDUNG'],
     amount: {
       min: 1000,
@@ -390,7 +390,7 @@ export const MOCK_FUNDING_PROGRAMS: FundingProgram[] = [
       email: 'info@aufstiegs-bafoeg.de',
       phone: '0800 622-3634'
     },
-    detailsUrl: '/programme/meister-bafoeg',
+    detailsUrl: '/demo-weiterbildung',
     isActive: true
   }
 ]

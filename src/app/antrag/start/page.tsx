@@ -142,7 +142,7 @@ export default function ApplicationStartPage() {
                     </p>
                     <div className="flex items-center space-x-4 text-sm text-gray-500">
                       <span>
-                        {selectedProgram.amount.min.toLocaleString()} - {selectedProgram.amount.max.toLocaleString()} €
+                        {selectedProgram.amount.min.toLocaleString("de-DE")} - {selectedProgram.amount.max.toLocaleString("de-DE")} €
                       </span>
                       <span>•</span>
                       <span>{selectedProgram.type}</span>

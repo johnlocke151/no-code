@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { ApplicationProvider } from '@/contexts/ApplicationContext'
 import { AuthProvider } from '@/contexts/AuthContext'
+import { VariantProvider } from '@/contexts/VariantContext'
+import { VariantToggle } from '@/components/ui/VariantToggle'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -20,13 +22,16 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body className={inter.className}>
-        <AuthProvider>
-          <ApplicationProvider>
-            <div className="min-h-screen bg-gray-50">
-              {children}
-            </div>
-          </ApplicationProvider>
-        </AuthProvider>
+        <VariantProvider>
+          <AuthProvider>
+            <ApplicationProvider>
+              <div className="min-h-screen bg-gray-50">
+                {children}
+                <VariantToggle />
+              </div>
+            </ApplicationProvider>
+          </AuthProvider>
+        </VariantProvider>
       </body>
     </html>
   )
