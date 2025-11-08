@@ -855,7 +855,7 @@ export default function DataCollectionPage() {
                   </div>
                 </FormField>
 
-                {watch('financialPlan.hasOtherFunding') === 'true' && (
+                {watch('financialPlan.hasOtherFunding') === true && (
                   <FormField 
                     label="Details zu anderen Förderungen" 
                     required 

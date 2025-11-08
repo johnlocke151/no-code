@@ -34,16 +34,16 @@ export function VariantToggle() {
 
   return (
     <>
-      {/* Toggle Button */}
-      <div className="fixed bottom-4 left-4 z-50">
+      {/* Toggle Button - Hidden in production, discreet in dev */}
+      <div className="fixed bottom-4 right-4 z-50 opacity-20 hover:opacity-100 transition-opacity">
         {!isExpanded ? (
           <button
             onClick={() => setIsExpanded(true)}
-            className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-3 rounded-lg shadow-lg hover:bg-blue-700 transition-all duration-200"
+            className="flex items-center justify-center bg-gray-300 text-gray-600 p-1.5 rounded-full shadow-sm hover:bg-gray-400 transition-all duration-200"
             aria-label="Change registration variant"
+            title="Dev: Switch variant"
           >
-            <Settings className="h-5 w-5" />
-            <span className="font-medium">Option {state.variant}</span>
+            <Settings className="h-3 w-3" />
           </button>
         ) : (
           <div className="bg-white rounded-lg shadow-xl border border-gray-200 p-6 w-80">
