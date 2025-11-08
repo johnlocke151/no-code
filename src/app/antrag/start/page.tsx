@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Save, X, ChevronDown, ChevronUp, Plus, Building2, User, ExternalLink, CreditCard, CheckCircle, Smartphone, Eye, Loader2, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, Save, X, ChevronDown, ChevronUp, Plus, Building2, User, ExternalLink, CreditCard, CheckCircle, Smartphone, Eye, EyeOff, Loader2, CheckCircle2 } from 'lucide-react'
 import { useApplication, useApplicationActions } from '@/contexts/ApplicationContext'
 import { MOCK_FUNDING_PROGRAMS } from '@/lib/mockData'
 import { FundingProgram } from '@/types/funding'
@@ -206,7 +206,7 @@ export default function ApplicationStartPage() {
             </div>
 
             {/* Navigation Sections */}
-            <nav className="space-y-1">
+            <nav className="space-y-0">
               <button
                 onClick={() => {
                   setActiveSection('antragsteller-auswaehlen')
@@ -215,9 +215,9 @@ export default function ApplicationStartPage() {
                   setShowAuthModal(false)
                   setAuthStep(1)
                 }}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm ${
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
                   activeSection === 'antragsteller-auswaehlen'
-                    ? 'bg-gray-100 font-semibold text-gray-900'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
@@ -226,9 +226,9 @@ export default function ApplicationStartPage() {
 
               <button
                 onClick={() => setActiveSection('informationen')}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm ${
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
                   activeSection === 'informationen'
-                    ? 'bg-gray-100 font-semibold text-gray-900'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
@@ -237,9 +237,9 @@ export default function ApplicationStartPage() {
 
               <button
                 onClick={() => setActiveSection('antragsteller')}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm ${
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
                   activeSection === 'antragsteller'
-                    ? 'bg-gray-100 font-semibold text-gray-900'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
@@ -247,40 +247,97 @@ export default function ApplicationStartPage() {
               </button>
 
               <button
-                onClick={() => toggleSection('foerderung')}
-                className="w-full text-left px-4 py-3 rounded-lg transition-colors text-sm text-gray-700 hover:bg-gray-50 flex items-center justify-between"
+                onClick={() => setActiveSection('foerderung')}
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
+                  activeSection === 'foerderung'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
+                    : 'text-gray-700 hover:bg-gray-50'
+                }`}
               >
-                <span>Bereits erhaltene Förderung</span>
-                {expandedSections['foerderung'] ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                Bereits erhaltene Förderung
               </button>
 
               <button
                 onClick={() => setActiveSection('vorhaben')}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm ${
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
                   activeSection === 'vorhaben'
-                    ? 'bg-gray-100 font-semibold text-gray-900'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
-                Vorhaben
+                Angaben zum Vorhaben
               </button>
 
               <button
-                onClick={() => setActiveSection('finanzierung')}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm ${
-                  activeSection === 'finanzierung'
-                    ? 'bg-gray-100 font-semibold text-gray-900'
+                onClick={() => setActiveSection('konzept')}
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
+                  activeSection === 'konzept'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
-                Finanzierung
+                Konzept zur Projektumsetzung
+              </button>
+
+              <button
+                onClick={() => toggleSection('aufschluesselung')}
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 hover:bg-gray-50 flex items-center justify-between ${
+                  activeSection === 'aufschluesselung' ? 'bg-gray-50 font-semibold text-gray-900' : 'text-gray-700'
+                }`}
+              >
+                <span>Aufschlüsselung der Ausgaben</span>
+                {expandedSections['aufschluesselung'] ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+              </button>
+
+              <button
+                onClick={() => setActiveSection('meilensteinplan')}
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
+                  activeSection === 'meilensteinplan'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
+                    : 'text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                Meilensteinplan
+              </button>
+
+              <button
+                onClick={() => setActiveSection('dokumente')}
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
+                  activeSection === 'dokumente'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
+                    : 'text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                Dokumente
+              </button>
+
+              <button
+                onClick={() => setActiveSection('vollmacht')}
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
+                  activeSection === 'vollmacht'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
+                    : 'text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                Vollmacht
+              </button>
+
+              <button
+                onClick={() => setActiveSection('erklaerung')}
+                className={`w-full text-left px-4 py-3 transition-colors text-sm border-b border-gray-200 ${
+                  activeSection === 'erklaerung'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
+                    : 'text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                Erklärung
               </button>
 
               <button
                 onClick={() => setActiveSection('zusammenfassung')}
-                className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm ${
+                className={`w-full text-left px-4 py-3 transition-colors text-sm ${
                   activeSection === 'zusammenfassung'
-                    ? 'bg-gray-100 font-semibold text-gray-900'
+                    ? 'bg-gray-50 font-semibold text-gray-900'
                     : 'text-gray-700 hover:bg-gray-50'
                 }`}
               >
@@ -509,6 +566,34 @@ export default function ApplicationStartPage() {
                               </svg>
                               <span className="font-medium text-gray-900">Personalausweis</span>
                             </button>
+
+                            <button
+                              onClick={() => setSelectedLoginMethod('sicherheitsstick')}
+                              className={`w-full p-4 flex items-center gap-3 text-left border-l-4 transition-all ${
+                                selectedLoginMethod === 'sicherheitsstick'
+                                  ? 'border-[#004A8F] bg-white'
+                                  : 'border-transparent hover:bg-gray-50'
+                              }`}
+                            >
+                              <svg className="w-6 h-6 text-[#0066CC]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                              </svg>
+                              <span className="font-medium text-gray-900">Sicherheitsstick</span>
+                            </button>
+
+                            <button
+                              onClick={() => setSelectedLoginMethod('signaturkarte')}
+                              className={`w-full p-4 flex items-center gap-3 text-left border-l-4 transition-all ${
+                                selectedLoginMethod === 'signaturkarte'
+                                  ? 'border-[#004A8F] bg-white'
+                                  : 'border-transparent hover:bg-gray-50'
+                              }`}
+                            >
+                              <svg className="w-6 h-6 text-[#0066CC]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+                              </svg>
+                              <span className="font-medium text-gray-900">Signaturkarte</span>
+                            </button>
                           </div>
                         </div>
 
@@ -529,33 +614,36 @@ export default function ApplicationStartPage() {
                                   <label className="block text-sm font-medium text-gray-700 mb-2">Zertifikatsdatei (.pfx)</label>
                                   <div className="flex gap-2">
                                     <input
-                                      type="text"
-                                      value={certificateFile?.name || ''}
-                                      placeholder="Auswählen"
-                                      className="flex-1 px-4 py-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#004A8F] focus:border-transparent bg-gray-50"
-                                      readOnly
+                                      type="file"
+                                      accept=".pfx,.p12"
+                                      onChange={handleFileChange}
+                                      className="hidden"
+                                      id="certificate-upload-antrag"
                                     />
-                                    <label className="px-6 py-2.5 bg-[#0066CC] text-white rounded hover:bg-[#0052A3] transition-colors font-medium cursor-pointer">
+                                    <div className="flex-1 px-4 py-2.5 border-2 border-dashed border-gray-300 rounded bg-gray-50">
+                                      <span className="text-gray-600 italic">
+                                        {certificateFile?.name || 'Auswählen'}
+                                      </span>
+                                    </div>
+                                    <button
+                                      onClick={() => document.getElementById('certificate-upload-antrag')?.click()}
+                                      type="button"
+                                      className="px-6 py-2.5 bg-[#0066CC] text-white rounded hover:bg-[#0052A3] transition-colors font-medium"
+                                    >
                                       Durchsuchen
-                                      <input
-                                        type="file"
-                                        accept=".pfx"
-                                        onChange={handleFileChange}
-                                        className="hidden"
-                                      />
-                                    </label>
+                                    </button>
                                   </div>
                                 </div>
 
                                 <div>
-                                  <label className="block text-sm font-medium text-gray-700 mb-2">Passwort (min. 8 Zeichen)</label>
+                                  <label className="block text-sm font-medium text-gray-700 mb-2">Passwort</label>
                                   <div className="relative">
                                     <input
                                       type={showPassword ? 'text' : 'password'}
                                       value={password}
                                       onChange={(e) => setPassword(e.target.value)}
                                       className="w-full px-4 py-2.5 border border-gray-300 rounded focus:ring-2 focus:ring-[#004A8F] focus:border-transparent pr-10"
-                                      placeholder="Passwort eingeben"
+                                      placeholder="Mindestens 8 Zeichen"
                                       disabled={isLoading}
                                       onKeyDown={(e) => {
                                         if (e.key === 'Enter' && !isLoading) {
@@ -568,9 +656,12 @@ export default function ApplicationStartPage() {
                                       className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                                       type="button"
                                     >
-                                      <Eye className="w-5 h-5" />
+                                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                                     </button>
                                   </div>
+                                  {password.length > 0 && password.length < 8 && (
+                                    <p className="text-red-600 text-sm mt-1">Passwort muss mindestens 8 Zeichen lang sein</p>
+                                  )}
                                 </div>
 
                                 <button
@@ -600,8 +691,78 @@ export default function ApplicationStartPage() {
 
                           {selectedLoginMethod === 'personal-id' && (
                             <div className="bg-white rounded-lg border p-6">
-                              <h2 className="text-xl font-semibold text-gray-900 mb-6">Personalausweis</h2>
-                              <p className="text-gray-600">AusweisApp Login wird implementiert...</p>
+                              <h2 className="text-xl font-semibold text-gray-900 mb-6">Mit Personalausweis einloggen</h2>
+
+                              <ol className="list-decimal list-inside space-y-2 text-gray-700 mb-6">
+                                <li>Installieren Sie die AusweisApp (<a href="#" className="text-[#0066CC] hover:underline">Download</a>).</li>
+                                <li>Starten Sie die AusweisApp auf Ihrem PC.</li>
+                                <li>Legen Sie Ihren Personalausweis in das <a href="#" className="text-[#0066CC] hover:underline">Kartenlesegerät</a>.</li>
+                              </ol>
+
+                              <div className="bg-gray-50 border-l-4 border-gray-400 p-4 mb-6">
+                                <h3 className="font-bold text-gray-900 mb-2">Wichtig:</h3>
+                                <p className="text-sm text-gray-700">
+                                  Ihr Personalausweis muss vom Bürgeramt freigeschaltet worden sein.
+                                </p>
+                              </div>
+
+                              <button className="px-8 py-3 bg-[#0066CC] text-white rounded hover:bg-[#0052A3] transition-colors font-bold">
+                                Login mit AusweisApp
+                              </button>
+                            </div>
+                          )}
+
+                          {selectedLoginMethod === 'sicherheitsstick' && (
+                            <div className="bg-white rounded-lg border p-6">
+                              <h2 className="text-xl font-semibold text-gray-900 mb-6">Sicherheitsstick</h2>
+
+                              <p className="text-gray-700 mb-6">
+                                Verwenden Sie den ElsterAuthenticator, um sich mit dem Sicherheitsstick in ELSTER anzumelden.
+                              </p>
+
+                              <ol className="list-decimal list-inside space-y-2 text-gray-700 mb-6">
+                                <li>Installieren Sie den ElsterAuthenticator (<a href="#" className="text-[#0066CC] hover:underline">Herunterladen</a>)</li>
+                                <li>Starten Sie den ElsterAuthenticator auf Ihrem PC oder konfigurieren Sie ihn als Dienst</li>
+                                <li>Klicken Sie auf die Schaltfläche "Weiter mit ElsterAuthenticator"</li>
+                              </ol>
+
+                              <div className="bg-gray-50 border-l-4 border-gray-400 p-4 mb-6">
+                                <h3 className="font-bold text-gray-900 mb-2">Hinweis</h3>
+                                <p className="text-sm text-gray-700">
+                                  Falls Sie die Fehlermeldung "<strong>Fehler bei Aufruf des ElsterAuthenticators</strong>" erhalten, installieren Sie bitte die neueste Version des ElsterAuthenticators.
+                                </p>
+                              </div>
+
+                              <button className="px-8 py-3 bg-[#0066CC] text-white rounded hover:bg-[#0052A3] transition-colors font-bold">
+                                Weiter mit ElsterAuthenticator
+                              </button>
+                            </div>
+                          )}
+
+                          {selectedLoginMethod === 'signaturkarte' && (
+                            <div className="bg-white rounded-lg border p-6">
+                              <h2 className="text-xl font-semibold text-gray-900 mb-6">Signaturkarte</h2>
+
+                              <p className="text-gray-700 mb-6">
+                                Verwenden Sie den ElsterAuthenticator, um sich mit der Signaturkarte in ELSTER anzumelden.
+                              </p>
+
+                              <ol className="list-decimal list-inside space-y-2 text-gray-700 mb-6">
+                                <li>Installieren Sie den ElsterAuthenticator (<a href="#" className="text-[#0066CC] hover:underline">Herunterladen</a>)</li>
+                                <li>Starten Sie den ElsterAuthenticator auf Ihrem PC oder konfigurieren Sie ihn als Dienst</li>
+                                <li>Klicken Sie auf die Schaltfläche "Weiter mit ElsterAuthenticator"</li>
+                              </ol>
+
+                              <div className="bg-gray-50 border-l-4 border-gray-400 p-4 mb-6">
+                                <h3 className="font-bold text-gray-900 mb-2">Hinweis</h3>
+                                <p className="text-sm text-gray-700">
+                                  Falls Sie die Fehlermeldung "<strong>Fehler bei Aufruf des ElsterAuthenticators</strong>" erhalten, installieren Sie bitte die neueste Version des ElsterAuthenticators.
+                                </p>
+                              </div>
+
+                              <button className="px-8 py-3 bg-[#0066CC] text-white rounded hover:bg-[#0052A3] transition-colors font-bold">
+                                Weiter mit ElsterAuthenticator
+                              </button>
                             </div>
                           )}
                         </div>
